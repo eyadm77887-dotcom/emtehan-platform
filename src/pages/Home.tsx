@@ -18,7 +18,7 @@ import { ar, formatDate, frac, pct } from '../utils/format'
 import { Bar, Card, ProgressLine, Ratio, SectionTitle, StatTile } from '../components/ui'
 import { ContactLink } from '../components/ContactLink'
 import { DoodleStack } from '../components/doodles'
-import { HabrHello } from '../components/Habr'
+import { MascotHello } from '../components/Mascot'
 import { ExamCard } from '../components/ExamCard'
 import { Sticker } from '../components/Sticker'
 
@@ -56,7 +56,7 @@ export default function Home() {
 
       {/* حبر بيسلّم */}
       <div className="-mt-1">
-        <HabrHello />
+        <MascotHello />
       </div>
 
       {/* الامتحان الحالي — الرقم والزرار هو نقطة التركيز */}

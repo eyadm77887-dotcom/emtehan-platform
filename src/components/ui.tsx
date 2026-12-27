@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { X, ChevronLeft, AlertCircle, ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { SketchUnderline } from './doodles'
-import { Habr } from './Habr'
 import type { ReactNode } from 'react'
 import { useEffect } from 'react'
 import { ar as arValue, frac, pct } from '../utils/format'
@@ -344,10 +343,7 @@ export function EmptyState({
         <span className="ruled absolute inset-x-[-14px] inset-y-2 opacity-60" aria-hidden="true" />
         {art ?? <span className="relative text-ink">{icon}</span>}
       </span>
-      <h3 className="t-section flex items-center justify-center gap-2">
-        <Habr pose="idle" className="h-7 w-7 shrink-0" />
-        <span>{title}</span>
-      </h3>
+      <h3 className="t-section">{title}</h3>
       <p className="max-w-sm text-sm leading-6 text-muted">{body}</p>
       {action}
     </div>

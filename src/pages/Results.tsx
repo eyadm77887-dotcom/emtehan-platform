@@ -21,7 +21,7 @@ import { BranchBars } from '../components/charts'
 import { PassageBody } from '../components/PassagePanel'
 import type { ExamResult, Question } from '../types'
 import { DoodleCheck } from '../components/doodles'
-import { HabrResult } from '../components/Habr'
+import { MascotResult } from '../components/Mascot'
 import { Sticker } from '../components/Sticker'
 
 type Filter = 'all' | 'wrong' | 'correct' | 'blank' | 'written'
@@ -186,7 +186,7 @@ export default function Results() {
           </div>
         </div>
         <div className="mt-4 border-t border-line pt-3.5">
-          <HabrResult pct={(result.correct / Math.max(1, result.mcqTotal)) * 100} />
+          <MascotResult pct={(result.correct / Math.max(1, result.mcqTotal)) * 100} />
         </div>
       </Card>
 
