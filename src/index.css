@@ -348,3 +348,85 @@ html.dark body::before { mix-blend-mode: screen; opacity: 0.035; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
+
+/* ============ ورق متقدّم: لوحات كحلي، ورق ملاحظات، أختام ============ */
+@layer components {
+  /* لوحة كحلي: للبطاقات اللي لازم تتقري قبل غيرها (متابعة، إنجاز) */
+  .card-navy {
+    @apply rounded-[3px] border;
+    background: rgb(var(--c-ink));
+    border-color: rgb(var(--c-ink));
+    color: rgb(var(--c-surface));
+    box-shadow: 3px 3px 0 0 rgb(var(--c-line));
+  }
+  .card-navy .kicker,
+  .card-navy .t-meta { color: rgb(var(--c-surface) / 0.72); }
+  html.dark .card-navy {
+    background: rgb(var(--c-surface2));
+    border-color: rgb(var(--c-line));
+    color: rgb(var(--c-ink));
+  }
+  html.dark .card-navy .kicker,
+  html.dark .card-navy .t-meta { color: rgb(var(--c-muted)); }
+
+  /* ورقة ملاحظات: مسطرة + هامش أحمر رفيع */
+  .note-sheet {
+    @apply relative rounded-[3px] border border-line bg-surface;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 27px,
+      rgb(var(--c-line) / 0.5) 27px 28px
+    );
+    box-shadow: 3px 3px 0 -1px rgb(var(--c-surface2)), 3px 3px 0 0 rgb(var(--c-line) / 0.7);
+  }
+  .note-sheet::before {
+    content: '';
+    position: absolute;
+    inset-block: 6px;
+    inset-inline-start: 22px;
+    width: 1px;
+    background: rgb(var(--c-cta) / 0.35);
+  }
+
+  /* ختم أحمر */
+  .stamp-mark {
+    @apply inline-flex items-center gap-1 rounded-[3px] border-2 px-2.5 py-0.5 text-[11px] font-bold leading-5;
+    border-color: rgb(var(--c-cta) / 0.75);
+    color: rgb(var(--c-cta) / 0.92);
+    transform: rotate(-3deg);
+    letter-spacing: 0.04em;
+  }
+  .stamp-mark-lg { @apply px-3.5 py-1 text-[13px] leading-6; }
+
+  /* خط حبر سميك تحت العنوان */
+  .ink-rule { border-top: 2px solid rgb(var(--c-ink) / 0.8); }
+  .ink-rule-thin { border-top: 1px solid rgb(var(--c-ink) / 0.35); }
+
+  /* رقم الامتحان في فهرس الكتاب */
+  .index-num {
+    @apply num grid place-items-center rounded-full border text-[13px] font-bold;
+    border-color: rgb(var(--c-ink) / 0.45);
+    color: rgb(var(--c-ink));
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+}
+
+/* طيّة ورق في حرف البطاقة */
+.fold-corner { position: relative; }
+.fold-corner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(
+    to bottom left,
+    rgb(var(--c-surface)) 0 46%,
+    rgb(var(--c-line) / 0.85) 46% 50%,
+    rgb(var(--c-bg2)) 50% 100%
+  );
+  border-end-start-radius: 2px;
+  pointer-events: none;
+}

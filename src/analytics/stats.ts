@@ -222,3 +222,61 @@ export function questionAnswer(state: AppState, q: Question) {
     state.progress['practice:' + q.examId]?.answers[q.id]
   )
 }
+
+/* ============ متابعة ذكية ============ */
+
+/** آخر محاولة مسلّمة في المنصة كلها */
+export function lastAttempt(state: AppState): ExamResult | undefined {
+  return [...state.history].sort((a, b) => b.submittedAt - a.submittedAt)[0]
+}
+
+/** كل محاولات امتحان واحد، الأحدث الأول */
+export function attemptsOf(state: AppState, examId: string): ExamResult[] {
+  return state.history
+    .filter((h) => h.examId === examId)
+    .sort((a, b) => b.submittedAt - a.submittedAt)
+}
+
+/** أفضل محاولة في امتحان (بالدرجة ثم الأحدث) */
+export function bestResult(state: AppState, examId: string): ExamResult | undefined {
+  const list = attemptsOf(state, examId)
+  if (!list.length) return undefined
+  return [...list].sort((a, b) => b.correct - a.correct || a.submittedAt - b.submittedAt)[0]
+}
+
+export function resultPct(r: ExamResult): number {
+  return r.mcqTotal ? (r.correct / r.mcqTotal) * 100 : 0
+}
+
+/** حالة الامتحان للفهرست والفلاتر */
+export type ExamStatus = 'new' | 'active' | 'submitted'
+
+export function examStatus(state: AppState, examId: string): ExamStatus {
+  if (state.history.some((h) => h.examId === examId)) return 'submitted'
+  const p = state.progress[examId]
+  if (p && Object.keys(p.answers ?? {}).length > 0) return 'active'
+  return 'new'
+}
+
+export interface MistakeGroup {
+  key: string
+  lesson: string
+  branch: string
+  questions: Question[]
+}
+
+/** أخطاء لسه ما اتقنتش، مجمّعة حسب الدرس ونوع السؤال */
+export function unresolvedMistakeGroups(state: AppState): MistakeGroup[] {
+  const map = new Map<string, MistakeGroup>()
+  for (const q of unresolvedMistakeQuestions(state)) {
+    const lesson = q.lesson ?? q.branch
+    const key = q.branch + '::' + lesson
+    let group = map.get(key)
+    if (!group) {
+      group = { key, lesson, branch: q.branch, questions: [] }
+      map.set(key, group)
+    }
+    group.questions.push(q)
+  }
+  return [...map.values()].sort((a, b) => b.questions.length - a.questions.length)
+}
