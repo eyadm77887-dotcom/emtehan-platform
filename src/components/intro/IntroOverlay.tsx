@@ -193,12 +193,21 @@ export function IntroOverlay() {
         preload="auto"
         aria-hidden="true"
         tabIndex={-1}
-        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-60"
-        style={{ filter: 'blur(38px) saturate(1.05)' }}
+        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover"
+        style={{ filter: 'blur(30px) saturate(1.06) brightness(1.08)' }}
       />
+      {/* على الموبايل: تعتيم خفيف جدًا بس، عشان الأشرطة فوق وتحت تبقى امتداد للورق مش بار أسود */}
       <div
-        className="pointer-events-none absolute inset-0"
-        style={{ background: `linear-gradient(180deg, ${INK}66 0%, ${INK}99 100%)` }}
+        className="pointer-events-none absolute inset-0 sm:hidden"
+        style={{ background: 'rgba(11,17,32,0.05)' }}
+      />
+      {/* على الديسكتوب: فينييت خفيف يدوّر الحواف من غير ما يبقى غامق */}
+      <div
+        className="pointer-events-none absolute inset-0 hidden sm:block"
+        style={{
+          background:
+            'radial-gradient(120% 88% at 50% 50%, rgba(11,17,32,0.08) 32%, rgba(11,17,32,0.34) 100%)',
+        }}
       />
 
       {/* الفيديو نفسه: على الموبايل مليان الشاشة بنسبة 9:16 من غير تشويه، وعلى الديسكتوب في الوسط */}
@@ -233,7 +242,12 @@ export function IntroOverlay() {
             onClick={() => finish(true)}
             autoFocus
             className="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[12px] font-bold transition hover:brightness-95 focus:outline-none focus-visible:ring-2"
-            style={{ background: PAPER, color: NAVY, borderColor: 'rgba(36,59,100,0.18)' }}
+            style={{
+              background: PAPER,
+              color: NAVY,
+              borderColor: 'rgba(36,59,100,0.28)',
+              boxShadow: '0 2px 14px rgba(11,17,32,0.22)',
+            }}
           >
             <X size={14} />
             تخطي المقدمة
