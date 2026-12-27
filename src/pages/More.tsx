@@ -131,11 +131,13 @@ export default function More() {
           <Card>
             <h3 className="mb-1 text-sm font-extrabold">عن المنصة</h3>
             <p className="text-[11px] leading-6 text-muted">
-              {META.title}
+              <span className="font-bold text-ink">إتقان</span> — منصة مراجعة اللغة العربية
               <br />
               {META.grade} — {META.term} — {META.year}
               <br />
               {ar(exams.length)} امتحانات · {ar(TOTAL_QUESTIONS)} سؤال (١٤٥ اختيار من متعدد + ٥٥ مقالي)
+              <br />
+              المحتوى منقول حرفيًا من كتاب الامتحان {META.year} — {ar(META.source_pages)} صفحة.
             </p>
             <p className="mt-2 border-t border-line/40 pt-2 text-[11px] font-semibold text-muted">
               صاحب المنصة: إياد محمد

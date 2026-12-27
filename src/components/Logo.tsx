@@ -15,8 +15,8 @@ export function Wordmark({ compact = false }: { compact?: boolean }) {
     <div className="flex items-center gap-2.5">
       <Logo size={compact ? 34 : 40} />
       <div className="leading-tight">
-        <div className="book-title text-[16px] font-bold tracking-tight">الامتحان</div>
-        <div className="text-[10px] font-semibold text-muted">منصة المراجعة</div>
+        <div className="book-title text-[16px] font-bold tracking-tight">إتقان</div>
+        <div className="text-[10px] font-semibold text-muted">مراجعة العربي</div>
       </div>
     </div>
   )

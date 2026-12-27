@@ -36,7 +36,7 @@ export default function Home() {
         <div>
           <p className="text-[11px] font-bold text-muted">{formatDate(Date.now())}</p>
           <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-[28px]">
-            أهلًا بك في منصة المراجعة
+            أهلًا بك في إتقان
           </h1>
           <p className="mt-1 text-sm text-muted">
             {META.grade} · {META.term} · {ar(TOTAL_QUESTIONS)} سؤال في {ar(exams.length)} امتحانات
