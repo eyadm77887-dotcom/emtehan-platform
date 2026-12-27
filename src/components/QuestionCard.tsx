@@ -41,7 +41,13 @@ export function QuestionCard({
         </span>
         <span className="chip">{q.branch}</span>
         {q.lesson ? <span className="chip">{q.lesson}</span> : null}
-        <span className="chip">{q.kind === 'mcq' ? 'اختيار من متعدد' : 'مقالي'}</span>
+        {q.kind === 'mcq' ? (
+          <span className="chip">اختيار من متعدد</span>
+        ) : (
+          <span className="chip border-accent/45 bg-accent/10 text-accent">
+            اختياري — مش محسوب في الدرجة
+          </span>
+        )}
         {q.needsReview ? (
           <a
             href="#/notes"
@@ -145,8 +151,10 @@ export function QuestionCard({
             dir="rtl"
           />
           <div className="mt-1.5 flex items-center justify-between text-[11px] text-muted">
-            <span>إجابة مقالية — مفيش تصحيح آلي</span>
-            <span className="num">{ar((answer?.text ?? '').trim().length)} حرف</span>
+            <span className="min-w-0">تعبير اختياري — مفيش تصحيح آلي</span>
+            <span className="num shrink-0 whitespace-nowrap">
+              {ar((answer?.text ?? '').trim().length)} حرف
+            </span>
           </div>
         </div>
       )}
@@ -192,7 +200,7 @@ export function QuestionCard({
             <p className="content-text text-[14px] leading-8 text-ink/90">{q.answerKey}</p>
           ) : (
             <p className="text-[13px] leading-7 text-muted">
-              الكتاب مبيذكرش إجابة نموذجية للسؤال ده — مقالي بيتقيّم يدويًا.
+              الكتاب مبيذكرش إجابة نموذجية للسؤال ده — تعبير بيتقيّم يدويًا، ومش محسوب في الدرجة.
             </p>
           )}
         </div>

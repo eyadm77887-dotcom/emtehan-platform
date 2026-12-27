@@ -11,7 +11,7 @@ import {
   Target,
   TrendingUp,
 } from 'lucide-react'
-import { exams, META, TOTAL_QUESTIONS } from '../data/content'
+import { exams, META, SCORED_QUESTIONS, WRITTEN_QUESTIONS } from '../data/content'
 import { examProgressStats, overview } from '../analytics/stats'
 import { useAppState } from '../storage/store'
 import { ar, formatDate, frac, pct } from '../utils/format'
@@ -33,7 +33,7 @@ export default function Home() {
 
   const target = started[0]?.exam ?? exams[0]
   const targetStats = examProgressStats(target, state)
-  const minutes = Math.round(targetStats.total * 1.1)
+  const minutes = Math.round((targetStats.total + targetStats.writtenTotal) * 1.1)
 
   const noneStarted = ov.answeredQuestions === 0
   const noAnswers = ov.correctAnswers + ov.wrongAnswers === 0
@@ -46,7 +46,8 @@ export default function Home() {
           <p className="kicker">{formatDate(Date.now())}</p>
           <h1 className="t-page mt-1">أهلًا بك في إتقان</h1>
           <p className="t-meta mt-1.5">
-            {META.grade} · {META.term} · {ar(TOTAL_QUESTIONS)} سؤال في {ar(exams.length)} امتحانات
+            {META.grade} · {META.term} · {ar(SCORED_QUESTIONS)} سؤال محسوب +{' '}
+            {ar(WRITTEN_QUESTIONS)} تعبير اختياري في {ar(exams.length)} امتحانات
           </p>
         </div>
         <Link to="/plan" className="btn-ghost !py-2 !text-[12px]">
@@ -84,7 +85,9 @@ export default function Home() {
                   {target.title}
                 </h2>
                 <p className="t-meta mt-1.5 flex flex-wrap items-center gap-x-1.5">
-                  <span>{ar(targetStats.total)} سؤال</span>
+                  <span>{ar(targetStats.total)} سؤال محسوب</span>
+                  <span>·</span>
+                  <span>{ar(targetStats.writtenTotal)} تعبير اختياري</span>
                   <span>·</span>
                   <span>≈ {ar(minutes)} دقيقة</span>
                   {targetStats.answered > 0 ? (
@@ -115,7 +118,8 @@ export default function Home() {
                     </span>
                   ) : (
                     <span>
-                      <span>خلّصت</span> <Ratio a={targetStats.answered} b={targetStats.total} /> <span>سؤال في الامتحان ده</span>
+                      <span>خلّصت</span> <Ratio a={targetStats.answered} b={targetStats.total} />{' '}
+                      <span>سؤال محسوب في الامتحان ده</span>
                       <span> · </span>
                       <Ratio a={ov.completedExams} b={ov.totalExams} /> <span>امتحان مكتمل</span>
                     </span>
@@ -236,7 +240,7 @@ export default function Home() {
         <SectionTitle
           title="الامتحانات"
           mark={<DoodleStack />}
-          hint={'خمسة امتحانات · ' + ar(TOTAL_QUESTIONS) + ' سؤال'}
+          hint={'خمسة امتحانات · ' + ar(SCORED_QUESTIONS) + ' سؤال محسوب + ' + ar(WRITTEN_QUESTIONS) + ' تعبير اختياري'}
           action={
             <Link to="/exams" className="flex items-center gap-1 text-[11.5px] font-bold text-cta hover:underline">
               كل الامتحانات <ArrowLeft size={13} />

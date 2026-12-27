@@ -92,12 +92,12 @@ export function SessionView({
 
   if (!q) return null
 
-  const answeredCount = questions.filter((qq) => {
-    const a = answers[qq.id]
-    return qq.kind === 'written' ? !!a?.text?.trim() : !!a?.choice
-  }).length
+  // التعبير اختياري: مش بيدخل في العد ولا في شريط التقدّم
+  const scoredQuestions = questions.filter((qq) => qq.kind !== 'written')
+  const writtenCount = questions.length - scoredQuestions.length
+  const answeredCount = scoredQuestions.filter((qq) => !!answers[qq.id]?.choice).length
   const flaggedCount = questions.filter((qq) => answers[qq.id]?.flagged).length
-  const pct = questions.length ? (answeredCount / questions.length) * 100 : 0
+  const pct = scoredQuestions.length ? (answeredCount / scoredQuestions.length) * 100 : 0
 
   const goto = (i: number) => {
     onIndexChange(Math.max(0, Math.min(questions.length - 1, i)))
@@ -155,7 +155,7 @@ export function SessionView({
             />
           </div>
           <span className="num text-[10px] font-bold text-muted">
-            {frac(answeredCount, questions.length)} تمت الإجابة
+            {frac(answeredCount, scoredQuestions.length)} تمت الإجابة
           </span>
           {flaggedCount > 0 ? (
             <span className="num flex items-center gap-1 text-[10px] font-bold text-warn">
@@ -275,7 +275,8 @@ export function SessionView({
         <QuestionNav questions={questions} answers={answers} index={index} onPick={goto} />
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line/40 pt-3 text-[11px] font-semibold text-muted">
           <span className="num">
-            تمت الإجابة على {ar(answeredCount)} من {ar(questions.length)}
+            تمت الإجابة على {ar(answeredCount)} من {ar(scoredQuestions.length)}
+            {writtenCount > 0 ? ' · ' + ar(writtenCount) + ' تعبير اختياري مش محسوب' : ''}
           </span>
           {onSubmit ? (
             <button
@@ -353,7 +354,7 @@ export function SessionView({
             <div className="text-[10px] font-bold text-muted">تمت الإجابة</div>
           </div>
           <div className="rounded-2xl border border-line/50 bg-surface2/50 p-2.5">
-            <div className="num text-lg font-extrabold">{ar(questions.length - answeredCount)}</div>
+            <div className="num text-lg font-extrabold">{ar(scoredQuestions.length - answeredCount)}</div>
             <div className="text-[10px] font-bold text-muted">متروك</div>
           </div>
           <div className="rounded-2xl border border-warn/30 bg-warn/10 p-2.5">
@@ -361,9 +362,14 @@ export function SessionView({
             <div className="text-[10px] font-bold text-muted">معلَّم للمراجعة</div>
           </div>
         </div>
-        {questions.length - answeredCount > 0 ? (
+        {scoredQuestions.length - answeredCount > 0 ? (
           <p className="mt-3 text-[12px] leading-6 text-warn">
-            فيه {ar(questions.length - answeredCount)} سؤال من غير إجابة — هيتحسبوا متروكين.
+            فيه {ar(scoredQuestions.length - answeredCount)} سؤال من غير إجابة — هيتحسبوا متروكين.
+          </p>
+        ) : null}
+        {writtenCount > 0 ? (
+          <p className="mt-2 text-[12px] leading-6 text-muted">
+            {ar(writtenCount)} سؤال تعبير اختياري — تكتبه أو تسيبه براحتك، ومش محسوب في الدرجة.
           </p>
         ) : null}
       </Modal>

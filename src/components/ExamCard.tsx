@@ -48,7 +48,7 @@ export function ExamCard({
         <div className="mt-3 grid grid-cols-3 divide-x divide-line border-y border-line py-2 text-center">
           <div>
             <div className="num text-[14px] font-bold">{ar(total)}</div>
-            <div className="text-[9px] text-muted">سؤال</div>
+            <div className="text-[9px] text-muted">سؤال محسوب</div>
           </div>
           <div>
             <div className="num text-[14px] font-bold">≈ {ar(minutes)}</div>

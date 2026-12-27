@@ -1,5 +1,5 @@
 import { ClipboardList, Info } from 'lucide-react'
-import { exams, META, TOTAL_QUESTIONS } from '../data/content'
+import { exams, META, SCORED_QUESTIONS, WRITTEN_QUESTIONS } from '../data/content'
 import { examProgressStats } from '../analytics/stats'
 import { useAppState } from '../storage/store'
 import { ar } from '../utils/format'
@@ -16,7 +16,16 @@ export default function Exams() {
         mark={<DoodleCalendar />}
         icon={<ClipboardList size={20} />}
         title="الامتحانات"
-        subtitle={ar(exams.length) + ' امتحانات من كتاب الامتحان ' + META.year + ' — ' + ar(TOTAL_QUESTIONS) + ' سؤال بمفاتيحها'}
+        subtitle={
+          ar(exams.length) +
+          ' امتحانات من كتاب الامتحان ' +
+          META.year +
+          ' — ' +
+          ar(SCORED_QUESTIONS) +
+          ' سؤال محسوب + ' +
+          ar(WRITTEN_QUESTIONS) +
+          ' تعبير اختياري'
+        }
       />
       <div className="mb-4 flex justify-start">
         <Sticker name="book" className="h-16 w-auto sm:h-20" />

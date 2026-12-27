@@ -29,11 +29,16 @@ export function QuestionNav({
         <span className="flex items-center gap-1.5">
           <span className="h-3 w-3 rounded ring-2 ring-accent" /> السؤال الحالي
         </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-3 w-3 rounded border border-dashed border-line/80 bg-surface2/40" /> تعبير
+          اختياري
+        </span>
       </div>
       <div className="grid grid-cols-6 gap-2 sm:grid-cols-8 lg:grid-cols-6">
         {questions.map((q, i) => {
           const a = answers[q.id]
-          const answered = q.kind === 'written' ? !!a?.text?.trim() : !!a?.choice
+          const essay = q.kind === 'written'
+          const answered = essay ? !!a?.text?.trim() : !!a?.choice
           return (
             <button
               key={q.id}
@@ -43,10 +48,14 @@ export function QuestionNav({
                 'num relative grid h-10 place-items-center rounded-xl border text-[13px] font-extrabold transition',
                 answered
                   ? 'border-accent/40 bg-accent/25 text-ink'
-                  : 'border-line/50 bg-surface2/50 text-muted hover:border-accent/40',
+                  : essay
+                    ? 'border-dashed border-line/70 bg-surface2/30 text-muted hover:border-accent/40'
+                    : 'border-line/50 bg-surface2/50 text-muted hover:border-accent/40',
                 i === index && 'ring-2 ring-accent ring-offset-1 ring-offset-[rgb(var(--c-bg))]',
               )}
-              title={'سؤال ' + q.number + ' — ' + q.branch}
+              title={
+                'سؤال ' + q.number + ' — ' + q.branch + (essay ? ' (تعبير اختياري، مش محسوب)' : '')
+              }
             >
               {ar(q.number)}
               {a?.flagged ? (

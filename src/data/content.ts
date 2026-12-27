@@ -124,6 +124,9 @@ for (const rawExam of content.exams) {
 }
 
 export const TOTAL_QUESTIONS = allQuestions.length
+/** التعبير اختياري: بيتحسب لوحده ومش داخل في أي مجموع أو نسبة */
+export const WRITTEN_QUESTIONS = allQuestions.filter((q) => q.kind === 'written').length
+export const SCORED_QUESTIONS = TOTAL_QUESTIONS - WRITTEN_QUESTIONS
 
 export const branches: string[] = Array.from(new Set(allQuestions.map((q) => q.branch))).sort(
   (a, b) => {

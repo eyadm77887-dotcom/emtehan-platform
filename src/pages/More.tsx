@@ -15,7 +15,7 @@ import {
 } from 'lucide-react'
 import { moreLinks } from '../nav'
 import { exportState, resetAll, setFontSize, setGoal, setTheme, useAppState } from '../storage/store'
-import { META, TOTAL_QUESTIONS, exams } from '../data/content'
+import { META, SCORED_QUESTIONS, TOTAL_QUESTIONS, WRITTEN_QUESTIONS, exams } from '../data/content'
 import { ar } from '../utils/format'
 import { Card, Modal, PageHeader } from '../components/ui'
 import { DoodleCoffee } from '../components/doodles'
@@ -137,7 +137,8 @@ export default function More() {
               <br />
               {META.grade} — {META.term} — {META.year}
               <br />
-              {ar(exams.length)} امتحانات · {ar(TOTAL_QUESTIONS)} سؤال (١٤٥ اختيار من متعدد + ٥٥ مقالي)
+              {ar(exams.length)} امتحانات · {ar(TOTAL_QUESTIONS)} سؤال ({ar(SCORED_QUESTIONS)} محسوب +{' '}
+              {ar(WRITTEN_QUESTIONS)} تعبير اختياري)
               <br />
               المحتوى منقول حرفيًا من كتاب الامتحان {META.year} — {ar(META.source_pages)} صفحة.
             </p>

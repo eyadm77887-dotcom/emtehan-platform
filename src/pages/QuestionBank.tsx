@@ -129,7 +129,7 @@ export default function QuestionBank() {
             {[
               ['all', 'الكل'],
               ['mcq', 'اختيار'],
-              ['written', 'مقالي'],
+              ['written', 'تعبير'],
             ].map(([k, l]) => (
               <button key={k} onClick={() => setKind(k)} className={cn('chip', kind === k && 'chip-active')}>
                 {l}

@@ -1,6 +1,6 @@
 import { allQuestions, branches, examById, exams, questionById } from '../data/content'
 import type { AppState, BranchScore, Exam, ExamResult, Question } from '../types'
-import { isAnswered } from '../scoring/score'
+import { isAnswered, isScored } from '../scoring/score'
 import { dayKeyOffset, todayKey } from '../storage/store'
 
 export interface Overview {
@@ -32,7 +32,8 @@ export function overview(state: AppState): Overview {
   let answered = 0
   let correct = 0
   let wrong = 0
-  for (const q of allQuestions) {
+  const scored = allQuestions.filter(isScored)
+  for (const q of scored) {
     const s = answeredStatus(state, q)
     if (s === 'none') continue
     answered += 1
@@ -42,12 +43,12 @@ export function overview(state: AppState): Overview {
   const attempted = correct + wrong
   const todayAnswered = state.daily[todayKey()]?.answered ?? 0
   return {
-    totalQuestions: allQuestions.length,
+    totalQuestions: scored.length,
     answeredQuestions: answered,
     correctAnswers: correct,
     wrongAnswers: wrong,
     accuracy: attempted > 0 ? (correct / attempted) * 100 : 0,
-    completionPct: allQuestions.length ? (answered / allQuestions.length) * 100 : 0,
+    completionPct: scored.length ? (answered / scored.length) * 100 : 0,
     completedExams: new Set(state.history.map((h) => h.examId)).size,
     totalExams: exams.length,
     streak: computeStreak(state),
@@ -78,16 +79,19 @@ export function examProgressStats(exam: Exam, state: AppState) {
     ...(state.progress['practice:' + exam.id]?.answers ?? {}),
     ...(state.progress[exam.id]?.answers ?? {}),
   }
+  const questions = exam.questionIds.map((id) => questionById.get(id)!)
+  const scored = questions.filter(isScored)
+  const written = questions.filter((q) => !isScored(q))
   let answered = 0
-  for (const id of exam.questionIds) {
-    const q = questionById.get(id)!
-    if (isAnswered(q, answers[id])) answered += 1
-  }
+  for (const q of scored) if (isAnswered(q, answers[q.id])) answered += 1
+  const writtenAnswered = written.filter((q) => isAnswered(q, answers[q.id])).length
   const lastResult = latestResult(state, exam.id)
   return {
-    total: exam.questionIds.length,
+    total: scored.length,
     answered,
-    completionPct: exam.questionIds.length ? (answered / exam.questionIds.length) * 100 : 0,
+    completionPct: scored.length ? (answered / scored.length) * 100 : 0,
+    writtenTotal: written.length,
+    writtenAnswered,
     lastResult,
   }
 }
@@ -110,6 +114,7 @@ export function branchStats(state: AppState, questionSet?: Question[]): BranchSt
   const list = questionSet ?? allQuestions
   const map = new Map<string, BranchStat>()
   for (const q of list) {
+    if (!isScored(q)) continue // التعبير مش داخل في أعمدة الفروع
     let entry = map.get(q.branch)
     if (!entry) {
       entry = { branch: q.branch, total: 0, correct: 0, wrong: 0, blank: 0, answered: 0, accuracy: 0 }

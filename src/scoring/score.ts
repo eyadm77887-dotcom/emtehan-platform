@@ -2,6 +2,14 @@ import type { AnswerState, BranchScore, Exam, ExamResult, Question } from '../ty
 
 export type QuestionStatus = 'correct' | 'wrong' | 'blank' | 'written'
 
+/**
+ * السؤال المحسوب: الاختيار من متعدد بس.
+ * التعبير اختياري — مش داخل في المجموع ولا النسبة ولا الدقة، ومش بيتحسب متروك.
+ */
+export function isScored(q: Question): boolean {
+  return q.kind !== 'written'
+}
+
 export function isAnswered(q: Question, a?: AnswerState): boolean {
   if (!a) return false
   if (q.kind === 'written') return !!a.text && a.text.trim().length > 0

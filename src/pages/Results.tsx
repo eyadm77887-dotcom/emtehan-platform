@@ -177,14 +177,26 @@ export default function Results() {
             </div>
             <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-muted">
               <span className="inline-flex items-center gap-1">
-                <FileText size={12} /> مقالي: {ar(result.writtenAnswered)} من {ar(result.writtenTotal)} تمت الإجابة
-              </span>
-              <span className="inline-flex items-center gap-1">
                 <Clock3 size={12} /> {formatDuration(result.elapsedSec)}
               </span>
             </p>
           </div>
         </div>
+        {result.writtenTotal > 0 ? (
+          <p
+            className="mt-3 flex items-start gap-1.5 text-[11px] font-semibold text-muted"
+            data-essay-note
+          >
+            <FileText size={12} className="mt-0.5 shrink-0" />
+            <span>
+              التعبير اختياري:{' '}
+              {result.writtenAnswered > 0
+                ? 'كتبت ' + ar(result.writtenAnswered) + ' من ' + ar(result.writtenTotal) + ' — '
+                : ar(result.writtenTotal) + ' سؤال — '}
+              مش محسوب في الدرجة ولا في الدقة.
+            </span>
+          </p>
+        ) : null}
         <div className="mt-4 border-t border-line pt-3.5">
           <MascotResult pct={(result.correct / Math.max(1, result.mcqTotal)) * 100} />
         </div>
@@ -195,7 +207,7 @@ export default function Results() {
           <h3 className="mb-4 t-section">الأداء لكل فرع</h3>
           <BranchBars items={branches} />
           <p className="mt-3 text-[10px] text-muted">
-            المقالي (تعبير) مش داخل في نسبة الدقة لأنه بيتقيّم يدويًا.
+            التعبير اختياري — مش داخل في الدرجة ولا في نسبة الدقة، وبيتقيّم يدويًا.
           </p>
         </Card>
 
@@ -263,7 +275,7 @@ export default function Results() {
                 ['wrong', 'غلط'],
                 ['correct', 'صح'],
                 ['blank', 'متروك'],
-                ['written', 'مقالي'],
+                ['written', 'تعبير'],
               ] as [Filter, string][]
             ).map(([key, label]) => (
               <button
