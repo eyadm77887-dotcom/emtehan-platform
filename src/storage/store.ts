@@ -8,6 +8,7 @@ const initialState: AppState = {
   theme: 'light',
   goal: 20,
   fontSize: 16,
+  qScale: 1,
   progress: {},
   history: [],
   favorites: [],
@@ -31,6 +32,7 @@ function load(): AppState {
       mistakes: parsed.mistakes ?? {},
       daily: parsed.daily ?? {},
       highlights: parsed.highlights ?? {},
+      qScale: typeof parsed.qScale === 'number' ? parsed.qScale : 1,
       version: 0,
     }
   } catch {
@@ -97,6 +99,42 @@ export function setTheme(theme: 'dark' | 'light') {
 
 export function setGoal(goal: number) {
   setState((s) => ({ ...s, goal: Math.max(5, Math.min(200, Math.round(goal))) }))
+}
+
+/** تكبير/تصغير خط السؤال داخل جلسة الحل */
+export function setQScale(scale: number) {
+  setState((s) => ({ ...s, qScale: Math.max(0.9, Math.min(1.45, Math.round(scale * 100) / 100)) }))
+}
+
+/** مؤقت اختياري للامتحان */
+export function setTimer(examId: string, on: boolean, limitSec: number) {
+  setState((s) => {
+    const prev = s.progress[examId]
+    if (!prev) return s
+    return {
+      ...s,
+      progress: {
+        ...s.progress,
+        [examId]: {
+          ...prev,
+          timerOn: on,
+          timerEndsAt: on ? Date.now() + limitSec * 1000 : undefined,
+          updatedAt: Date.now(),
+        },
+      },
+    }
+  })
+}
+
+export function markInstructionsSeen(examId: string) {
+  setState((s) => {
+    const prev = s.progress[examId]
+    if (!prev || prev.instructionsSeen) return s
+    return {
+      ...s,
+      progress: { ...s.progress, [examId]: { ...prev, instructionsSeen: true, updatedAt: Date.now() } },
+    }
+  })
 }
 
 export function setFontSize(size: number) {

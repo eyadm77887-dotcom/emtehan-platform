@@ -1,22 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowRight, CheckCircle2, Clock3, Play, RotateCcw } from 'lucide-react'
+import { AlarmClock, ArrowRight, CheckCircle2, Clock3, Play, RotateCcw, Send } from 'lucide-react'
 import { getExam, questionsOfExam } from '../data/content'
 import {
   ensureProgress,
   getState,
+  markInstructionsSeen,
   resetExam,
   setAnswer,
   setCurrentIndex,
   setElapsed,
+  setTimer,
   submitResult,
   useAppState,
 } from '../storage/store'
 import { buildResult } from '../scoring/score'
 import { ar } from '../utils/format'
 import { SessionView } from '../components/SessionView'
+import { ExamIntro } from '../components/ExamIntro'
 import { EmptyState, Modal, Notice } from '../components/ui'
 import { DoodleCheck } from '../components/doodles'
+import { Mascot } from '../components/Mascot'
 
 export default function ExamRunner() {
   const { examId } = useParams()
@@ -26,9 +30,12 @@ export default function ExamRunner() {
   const [restarted, setRestarted] = useState(false)
   const [resumeOpen, setResumeOpen] = useState(false)
   const [resumeFrom, setResumeFrom] = useState(0)
+  const [showIntro, setShowIntro] = useState(false)
+  const [timeUp, setTimeUp] = useState(false)
   const [elapsed, setLocalElapsed] = useState(0)
   const elapsedRef = useRef(0)
   const initialized = useRef(false)
+  const submittedRef = useRef(false)
 
   const questions = useMemo(() => (exam ? questionsOfExam(exam.id) : []), [exam])
   const progress = exam ? state.progress[exam.id] : undefined
@@ -39,30 +46,35 @@ export default function ExamRunner() {
     if (!state.progress[exam.id] && !submitted) ensureProgress(exam.id)
   }, [exam, state.progress, submitted])
 
+  // شاشة التعليمات: أول دخول فقط (أو لو الطالب لسه ما شافهاش)
   useEffect(() => {
     if (!exam || initialized.current) return
     initialized.current = true
     const p = getState().progress[exam.id]
-    if (p && !p.submittedAt) {
-      setLocalElapsed(p.elapsedSec)
-      elapsedRef.current = p.elapsedSec
-      const answered = Object.keys(p.answers ?? {}).length
-      if (answered > 0 && p.currentIndex > 0) {
-        setResumeFrom(p.currentIndex)
-        setResumeOpen(true)
-      }
+    if (!p) {
+      setShowIntro(true)
+      return
+    }
+    if (p.submittedAt) return
+    if (!p.instructionsSeen) setShowIntro(true)
+    setLocalElapsed(p.elapsedSec)
+    elapsedRef.current = p.elapsedSec
+    const answered = Object.keys(p.answers ?? {}).length
+    if (answered > 0 && p.currentIndex > 0) {
+      setResumeFrom(p.currentIndex)
+      setResumeOpen(true)
     }
   }, [exam])
 
   // المؤقت
   useEffect(() => {
-    if (!exam || submitted) return
+    if (!exam || submitted || showIntro) return
     const t = window.setInterval(() => {
       elapsedRef.current += 1
       setLocalElapsed(elapsedRef.current)
     }, 1000)
     return () => window.clearInterval(t)
-  }, [exam, submitted])
+  }, [exam, submitted, showIntro])
 
   // حفظ المؤقت كل ٥ ثوانٍ وعند الخروج
   useEffect(() => {
@@ -79,10 +91,30 @@ export default function ExamRunner() {
     }
   }, [exam])
 
+  const remainingSec =
+    progress?.timerOn && progress.timerEndsAt
+      ? Math.max(0, Math.round((progress.timerEndsAt - Date.now()) / 1000))
+      : null
+
+  const submit = () => {
+    if (!exam || submittedRef.current) return
+    submittedRef.current = true
+    const latest = getState().progress[exam.id]
+    const result = buildResult(exam, questions, latest?.answers ?? {}, elapsedRef.current)
+    setElapsed(exam.id, elapsedRef.current)
+    submitResult(result)
+    navigate('/results/' + exam.id)
+  }
+
+  // خلص الوقت: نسأل الطالب يسلّم (إجاباته محفوظة على أي حال)
+  useEffect(() => {
+    if (remainingSec === 0 && !submitted && !timeUp) setTimeUp(true)
+  }, [remainingSec, submitted, timeUp])
+
   if (!exam) {
     return (
       <EmptyState
-          art={<DoodleCheck />}
+        art={<DoodleCheck />}
         icon={<ArrowRight size={22} />}
         title="الامتحان مش موجود"
         body="الرابط ده مش بيوصل لامتحان في المنصة."
@@ -116,6 +148,7 @@ export default function ExamRunner() {
                 resetExam(exam.id)
                 setRestarted(true)
                 initialized.current = false
+                submittedRef.current = false
                 setLocalElapsed(0)
                 elapsedRef.current = 0
               }}
@@ -135,13 +168,25 @@ export default function ExamRunner() {
 
   if (!progress) return <div className="py-16 text-center text-sm text-muted">بنجهّز الامتحان…</div>
 
-  const submit = () => {
-    const latest = getState().progress[exam.id]
-    const result = buildResult(exam, questions, latest?.answers ?? {}, elapsedRef.current)
-    setElapsed(exam.id, elapsedRef.current)
-    submitResult(result)
-    navigate('/results/' + exam.id)
+  if (showIntro) {
+    return (
+      <ExamIntro
+        exam={exam}
+        questions={questions}
+        onStart={(timerOn) => {
+          const limit = Math.max(300, Math.round(questions.length * 1.1 * 60))
+          if (timerOn) setTimer(exam.id, true, limit)
+          markInstructionsSeen(exam.id)
+          setShowIntro(false)
+        }}
+      />
+    )
   }
+
+  const answeredCount = questions.filter((q) => {
+    const a = progress.answers[q.id]
+    return q.kind === 'written' ? !!a?.text?.trim() : !!a?.choice
+  }).length
 
   return (
     <>
@@ -159,6 +204,8 @@ export default function ExamRunner() {
         }}
         mode="exam"
         elapsedSec={elapsed}
+        remainingSec={remainingSec}
+        timerOn={!!progress.timerOn}
         onSubmit={submit}
         onExit={() => navigate('/exams')}
         exitLabel="خروج"
@@ -197,6 +244,30 @@ export default function ExamRunner() {
           لقيت تقدم محفوظ في {exam.title} — إجاباتك ومؤقتك محفوظين. تحب تكمّل من سؤال{' '}
           <span className="num font-bold">{ar(resumeFrom + 1)}</span>؟
         </p>
+      </Modal>
+
+      <Modal
+        open={timeUp}
+        onClose={() => setTimeUp(false)}
+        title="خلص وقت الامتحان"
+        footer={
+          <button onClick={submit} className="btn-primary">
+            <Send size={15} /> سلّم الامتحان
+          </button>
+        }
+      >
+        <div className="flex items-center gap-3">
+          <Mascot name="mascot-boy-think" className="h-16 w-auto shrink-0" />
+          <div>
+            <p className="flex items-center gap-1.5 text-sm font-bold">
+              <AlarmClock size={15} className="text-cta" /> الوقت المقترح خلص
+            </p>
+            <p className="mt-1 text-[12.5px] leading-6 text-muted">
+              جاوبت {ar(answeredCount)} من {ar(questions.length)} سؤال، وكل إجاباتك محفوظة. سلّم
+              الورقة عشان تشوف نتيجتك.
+            </p>
+          </div>
+        </div>
       </Modal>
     </>
   )

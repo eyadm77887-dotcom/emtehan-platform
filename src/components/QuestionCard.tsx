@@ -1,7 +1,8 @@
-import { AlertTriangle, Bookmark, Check, CheckCircle2, Flag, RotateCcw, Sparkles, X, XCircle } from 'lucide-react'
+import { AlertTriangle, Bookmark, Check, CheckCircle2, Flag, Minus, Plus, RotateCcw, Sparkles, X, XCircle } from 'lucide-react'
 import type { AnswerState, Question } from '../types'
 import { evaluate } from '../scoring/score'
 import { cn } from './ui'
+import { setQScale, useAppState } from '../storage/store'
 import { ar } from '../utils/format'
 
 interface Props {
@@ -15,6 +16,8 @@ interface Props {
   onToggleFavorite: () => void
   onRetry?: () => void
   showModelAnswer?: boolean
+  /** مقياس خط السؤال (١ = عادي) */
+  scale?: number
 }
 
 export function QuestionCard({
@@ -28,7 +31,10 @@ export function QuestionCard({
   onToggleFavorite,
   onRetry,
   showModelAnswer,
+  scale,
 }: Props) {
+  const appState = useAppState()
+  const k = scale ?? appState.qScale
   const status = evaluate(q, answer)
   const revealed = mode === 'practice' && (status === 'correct' || status === 'wrong')
   const locked = revealed
@@ -45,7 +51,7 @@ export function QuestionCard({
           <span className="chip">اختيار من متعدد</span>
         ) : (
           <span className="chip border-accent/45 bg-accent/10 text-accent">
-            اختياري — مش محسوب في الدرجة
+            اختياري · مش محسوب
           </span>
         )}
         {q.needsReview ? (
@@ -58,6 +64,22 @@ export function QuestionCard({
           </a>
         ) : null}
         <div className="mr-auto flex items-center gap-1.5">
+          <span className="flex items-center gap-0.5 rounded-xl border border-line/50 bg-surface2/40 p-0.5">
+            <button
+              onClick={() => setQScale(k - 0.1)}
+              className="grid h-8 w-7 place-items-center rounded-lg text-muted transition hover:bg-surface/70 hover:text-ink"
+              aria-label="تصغير خط السؤال"
+            >
+              <Minus size={12} />
+            </button>
+            <button
+              onClick={() => setQScale(k + 0.1)}
+              className="grid h-8 w-7 place-items-center rounded-lg text-muted transition hover:bg-surface/70 hover:text-ink"
+              aria-label="تكبير خط السؤال"
+            >
+              <Plus size={12} />
+            </button>
+          </span>
           <button
             onClick={onToggleFavorite}
             className={cn(
@@ -87,7 +109,12 @@ export function QuestionCard({
         </div>
       </div>
 
-      <p className="content-text mb-4 text-[16px] font-bold leading-9 sm:text-[17px] sm:leading-10">{q.text}</p>
+      <p
+        className="content-text mb-4 font-bold leading-9 sm:leading-10"
+        style={{ fontSize: 'calc(' + k + ' * 1.02rem)' }}
+      >
+        {q.text}
+      </p>
 
       {q.kind === 'mcq' ? (
         <div className="grid gap-2.5 sm:grid-cols-2">
@@ -132,7 +159,9 @@ export function QuestionCard({
                 >
                   {opt.key}
                 </span>
-                <span className="content-text flex-1 text-[15px] leading-8">{opt.text}</span>
+                <span className="content-text flex-1 leading-8" style={{ fontSize: 'calc(' + k + ' * 0.94rem)' }}>
+                  {opt.text}
+                </span>
                 {state === 'correct' ? <Check size={16} className="mt-1 shrink-0 text-good" /> : null}
                 {state === 'wrong' ? <X size={16} className="mt-1 shrink-0 text-bad" /> : null}
               </button>

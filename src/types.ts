@@ -133,6 +133,12 @@ export interface ExamProgress {
   startedAt: number
   updatedAt: number
   submittedAt?: number
+  /** شاشة التعليمات اتشافت قبل كده */
+  instructionsSeen?: boolean
+  /** مؤقت اختياري: بيشتغل لو الطالب فعّله */
+  timerOn?: boolean
+  /** آخر لحظة للمؤقت (timestamp) */
+  timerEndsAt?: number
 }
 
 export interface BranchScore {
@@ -168,6 +174,8 @@ export interface AppState {
   theme: 'dark' | 'light'
   goal: number
   fontSize: number
+  /** مقياس خط السؤال داخل جلسة الحل (١ = عادي) */
+  qScale: number
   progress: Record<string, ExamProgress>
   history: ExamResult[]
   favorites: string[]

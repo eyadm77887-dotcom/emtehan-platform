@@ -35,6 +35,9 @@ interface Props {
   onAnswer: (q: Question, patch: Partial<AnswerState>) => void
   mode: 'exam' | 'practice'
   elapsedSec?: number
+  /** الوقت الباقي لو المؤقت الاختياري شغّال */
+  remainingSec?: number | null
+  timerOn?: boolean
   onSubmit?: () => void
   onExit: () => void
   exitLabel?: string
@@ -53,6 +56,8 @@ export function SessionView({
   onAnswer,
   mode,
   elapsedSec,
+  remainingSec,
+  timerOn,
   onSubmit,
   onExit,
   exitLabel = 'خروج',
@@ -126,7 +131,20 @@ export function SessionView({
               {subheading ? <span className="hidden truncate sm:inline">· {subheading}</span> : null}
             </div>
           </div>
-          {elapsedSec !== undefined ? (
+          {timerOn && remainingSec !== null && remainingSec !== undefined ? (
+            <span
+              data-timer
+              className={cn(
+                'num flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 py-2 text-[12px] font-extrabold',
+                remainingSec <= 300
+                  ? 'border-cta/50 bg-cta/12 text-cta'
+                  : 'border-accent/30 bg-accent/10 text-accent',
+              )}
+            >
+              <Clock size={13} />
+              {formatDuration(remainingSec)}
+            </span>
+          ) : elapsedSec !== undefined ? (
             <span className="num flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-accent/30 bg-accent/10 px-2.5 py-2 text-[12px] font-extrabold text-accent">
               <Clock size={13} />
               {formatDuration(elapsedSec)}
@@ -363,9 +381,24 @@ export function SessionView({
           </div>
         </div>
         {scoredQuestions.length - answeredCount > 0 ? (
-          <p className="mt-3 text-[12px] leading-6 text-warn">
-            فيه {ar(scoredQuestions.length - answeredCount)} سؤال من غير إجابة — هيتحسبوا متروكين.
-          </p>
+          <>
+            <p className="mt-3 text-[12px] leading-6 text-warn">
+              فيه {ar(scoredQuestions.length - answeredCount)} سؤال من غير إجابة — هيتحسبوا متروكين.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-1">
+              {scoredQuestions
+                .filter((qq) => !answers[qq.id]?.choice)
+                .slice(0, 24)
+                .map((qq) => (
+                  <span
+                    key={qq.id}
+                    className="num rounded-[2px] border border-warn/40 bg-warn/10 px-1.5 py-0.5 text-[10px] font-bold text-warn"
+                  >
+                    {qq.number}
+                  </span>
+                ))}
+            </div>
+          </>
         ) : null}
         {writtenCount > 0 ? (
           <p className="mt-2 text-[12px] leading-6 text-muted">
