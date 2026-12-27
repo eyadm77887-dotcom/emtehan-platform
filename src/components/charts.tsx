@@ -95,11 +95,13 @@ export function BranchBars({
           <div className="mb-1.5 flex items-center justify-between text-xs">
             <span className="font-bold">{b.branch}</span>
             <span className="num font-semibold text-muted">
-              {showCounts ? frac(b.correct, b.correct + b.wrong) : ''}{' '}
               {b.correct + b.wrong > 0 ? (
-                <span className="text-accent">({pct(b.accuracy)})</span>
+                <>
+                  {showCounts ? frac(b.correct, b.correct + b.wrong) : null}{' '}
+                  <span className="text-accent">({pct(b.accuracy)})</span>
+                </>
               ) : (
-                <span className="text-muted">—</span>
+                <span className="text-[11px] font-semibold text-muted">لسه ما اتجاوبش</span>
               )}
             </span>
           </div>
