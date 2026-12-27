@@ -5,6 +5,9 @@
  * كل الرسم SVG جوه الكود، حبر أزرق ولمسة أحمر، من غير تدرجات.
  */
 
+import mascotGirl from '../assets/stickers/mascot-girl.webp'
+import mascotBoy from '../assets/stickers/mascot-boy.webp'
+
 export type HabrPose = 'idle' | 'wave' | 'cheer' | 'listen'
 export type HabrVariant = 'boy1' | 'boy2' | 'boy3' | 'girl1' | 'girl2'
 
@@ -218,7 +221,7 @@ export function Habr({
 export function HabrHello({ className }: { className?: string }) {
   return (
     <div className={['flex items-center gap-3', className || ''].join(' ')}>
-      <Habr pose="wave" className="h-12 w-12 shrink-0 sm:h-14 sm:w-14" />
+      <img src={mascotGirl} alt="" className="h-20 w-auto shrink-0 sm:h-24" draggable={false} />
       <p className="t-body text-ink/85">
         <HabrLine kind="hello" />
       </p>
@@ -232,7 +235,7 @@ export function HabrResult({ pct }: { pct: number }) {
   const mid = pct >= 50 && pct < 70
   return (
     <div className="flex items-center gap-3">
-      <Habr pose={high ? 'cheer' : 'listen'} className="h-12 w-12 shrink-0" />
+      <img src={mascotBoy} alt="" className="h-20 w-auto shrink-0 sm:h-24" draggable={false} />
       <p className="t-body text-ink/85">
         <HabrLine kind={high ? 'high' : mid ? 'mid' : 'low'} />
       </p>
