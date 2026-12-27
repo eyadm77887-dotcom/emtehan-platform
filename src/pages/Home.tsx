@@ -15,6 +15,7 @@ import { examProgressStats, overview } from '../analytics/stats'
 import { useAppState } from '../storage/store'
 import { ar, formatDate, frac, pct } from '../utils/format'
 import { Bar, Card, Ratio, Ring, StatTile } from '../components/ui'
+import { ContactLink } from '../components/ContactLink'
 import { ExamCard } from '../components/ExamCard'
 
 export default function Home() {
@@ -182,10 +183,11 @@ export default function Home() {
         </div>
       </div>
 
-      <p className="pb-1 text-center">
+      <p className="flex flex-wrap items-center justify-center gap-2 pb-1">
         <span className="sign text-[15px] text-ink">إياد محمد</span>
         <span className="mx-1 text-[11px] text-muted">—</span>
         <span className="stamp text-[11px] text-muted">صاحب المنصة</span>
+        <ContactLink />
       </p>
       <p className="pb-2 text-center text-[10px] leading-5 text-muted">
         المحتوى منقول حرفيًا من كتاب الامتحان {META.year} — {ar(META.source_pages)} صفحة. الأخطاء

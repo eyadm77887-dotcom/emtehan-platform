@@ -13,6 +13,7 @@ import {
   Sparkles,
   Target,
   TrendingUp,
+  UserRound,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 
@@ -56,6 +57,7 @@ export const sidebarGroups: { title: string; items: NavItem[] }[] = [
     title: 'متابعة',
     items: [
       { to: '/results', label: 'سجل النتائج', icon: icon(<BarChart3 size={18} />) },
+      { to: '/profile', label: 'ملفي', icon: icon(<UserRound size={18} />) },
       { to: '/progress', label: 'متابعة التقدم', icon: icon(<TrendingUp size={18} />) },
       { to: '/plan', label: 'خطة المراجعة', icon: icon(<Target size={18} />) },
       { to: '/notes', label: 'ملاحظات على الكتاب', icon: icon(<BookOpen size={18} />) },
@@ -64,6 +66,7 @@ export const sidebarGroups: { title: string; items: NavItem[] }[] = [
 ]
 
 export const moreLinks: NavItem[] = [
+  { to: '/profile', label: 'ملفي', icon: icon(<UserRound size={18} />) },
   { to: '/bank', label: 'بنك الأسئلة', icon: icon(<LayoutGrid size={18} />) },
   { to: '/mistakes', label: 'مراجعة الأخطاء', icon: icon(<FileWarning size={18} />) },
   { to: '/saved', label: 'الأسئلة المحفوظة', icon: icon(<Bookmark size={18} />) },

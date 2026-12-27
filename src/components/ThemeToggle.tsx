@@ -1,21 +1,53 @@
 import { Moon, Sun } from 'lucide-react'
 import { setTheme, useAppState } from '../storage/store'
+import { cn } from './ui'
 
+/**
+ * مفتاح الوضع الفاتح/الغامق — ظاهر بنص عربي واضح (فاتح / غامق)
+ * بدل أيقونة قمر صغيرة كانت مش مفهومة.
+ */
 export function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const { theme } = useAppState()
-  const next = theme === 'dark' ? 'light' : 'dark'
   return (
-    <button
-      onClick={() => setTheme(next)}
-      aria-label={theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن'}
-      title={theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن'}
-      className={
-        'inline-flex items-center justify-center gap-2 rounded-2xl border border-line/60 bg-surface/60 text-muted transition hover:text-accent ' +
-        (compact ? 'h-10 w-10' : 'h-10 px-3 text-xs font-semibold')
-      }
+    <div
+      role="group"
+      aria-label="وضع العرض"
+      className="inline-flex shrink-0 items-center gap-0.5 rounded-2xl border border-line/70 bg-surface2/40 p-0.5"
     >
-      {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-      {compact ? null : <span>{theme === 'dark' ? 'فاتح' : 'داكن'}</span>}
-    </button>
+      <button
+        type="button"
+        onClick={() => setTheme('light')}
+        aria-pressed={theme === 'light'}
+        aria-label="الوضع الفاتح"
+        title="الوضع الفاتح"
+        className={cn(
+          'inline-flex items-center gap-1 rounded-xl font-bold transition',
+          compact ? 'px-1.5 py-1.5 text-[10px]' : 'px-2.5 py-1.5 text-[11px]',
+          theme === 'light'
+            ? 'bg-surface text-accent ring-1 ring-line'
+            : 'text-muted hover:text-ink',
+        )}
+      >
+        <Sun size={compact ? 13 : 14} />
+        فاتح
+      </button>
+      <button
+        type="button"
+        onClick={() => setTheme('dark')}
+        aria-pressed={theme === 'dark'}
+        aria-label="الوضع الغامق"
+        title="الوضع الغامق"
+        className={cn(
+          'inline-flex items-center gap-1 rounded-xl font-bold transition',
+          compact ? 'px-1.5 py-1.5 text-[10px]' : 'px-2.5 py-1.5 text-[11px]',
+          theme === 'dark'
+            ? 'bg-surface text-accent ring-1 ring-line'
+            : 'text-muted hover:text-ink',
+        )}
+      >
+        <Moon size={compact ? 13 : 14} />
+        غامق
+      </button>
+    </div>
   )
 }

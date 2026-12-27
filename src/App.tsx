@@ -17,6 +17,7 @@ import Progress from './pages/Progress'
 import Plan from './pages/Plan'
 import Notes from './pages/Notes'
 import More from './pages/More'
+import Profile from './pages/Profile'
 import { EmptyState } from './components/ui'
 import { Link } from 'react-router-dom'
 import { Compass } from 'lucide-react'
@@ -42,6 +43,7 @@ export default function App() {
         <Route path="/plan" element={<Plan />} />
         <Route path="/notes" element={<Notes />} />
         <Route path="/more" element={<More />} />
+        <Route path="/profile" element={<Profile />} />
         <Route
           path="*"
           element={

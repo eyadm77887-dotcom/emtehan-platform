@@ -175,4 +175,5 @@ export interface AppState {
   daily: Record<string, { answered: number; correct: number }>
   highlights: Record<string, HighlightRange[]>
   lastActiveExam?: string
+  profileName?: string
 }

@@ -103,6 +103,11 @@ export function setFontSize(size: number) {
   setState((s) => ({ ...s, fontSize: Math.max(13, Math.min(24, Math.round(size))) }))
 }
 
+/** اسم صاحب الاستخدام — اختياري، بيتحفظ على الجهاز بس. */
+export function setProfileName(name: string) {
+  setState((s) => ({ ...s, profileName: name.slice(0, 40) }))
+}
+
 export function getProgress(examId: string): ExamProgress | undefined {
   return state.progress[examId]
 }

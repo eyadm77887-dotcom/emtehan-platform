@@ -1,11 +1,12 @@
 import { useEffect } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
-import { Flame, Target } from 'lucide-react'
+import { NavLink, Link, useLocation } from 'react-router-dom'
+import { Flame, Target, UserRound } from 'lucide-react'
 import { primaryNav, sidebarGroups } from '../nav'
 import { setGoal, useAppState } from '../storage/store'
 import { overview } from '../analytics/stats'
 import { ar, frac } from '../utils/format'
 import { ThemeToggle } from './ThemeToggle'
+import { ContactLink } from './ContactLink'
 import { Wordmark } from './Logo'
 import { cn } from './ui'
 
@@ -63,6 +64,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
         <div className="border-t border-line/40 p-3">
+          <div className="mb-2 flex items-center justify-between gap-2 rounded-2xl border border-line/50 bg-surface2/40 p-2">
+            <span className="px-1 text-[11px] font-bold text-muted">وضع العرض</span>
+            <div className="flex items-center gap-1.5">
+              <ContactLink variant="icon" />
+              <ThemeToggle />
+            </div>
+          </div>
           <div className="rounded-2xl border border-line/50 bg-surface2/50 p-3">
             <div className="mb-1.5 flex items-center justify-between text-[11px] font-bold">
               <span className="flex items-center gap-1.5 text-muted">
@@ -100,10 +108,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <a href="#/">
               <Wordmark compact />
             </a>
-            <div className="flex items-center gap-2">
-              <span className="flex items-center gap-1 rounded-full border border-warn/30 bg-warn/10 px-2.5 py-1 text-[11px] font-bold text-warn">
-                <Flame size={13} /> {ar(ov.streak)}
-              </span>
+            <div className="flex items-center gap-1.5">
+              <ContactLink variant="icon" />
+              <Link
+                to="/profile"
+                aria-label="ملفي الشخصي"
+                title="ملفي الشخصي"
+                className="grid h-9 w-9 place-items-center rounded-full border border-ink/25 bg-ink text-[13px] font-bold leading-none text-surface"
+              >
+                {state.profileName?.trim() ? (
+                  <span className="book-title">{[...state.profileName.trim()][0]}</span>
+                ) : (
+                  <UserRound size={15} />
+                )}
+              </Link>
               <ThemeToggle compact />
             </div>
           </div>
