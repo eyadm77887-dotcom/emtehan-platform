@@ -15,6 +15,7 @@ import { SessionView } from '../components/SessionView'
 import { Card, EmptyState, PageHeader } from '../components/ui'
 import type { AnswerState, Question } from '../types'
 import { DoodleHandPencil } from '../components/doodles'
+import { Mascot } from '../components/Mascot'
 
 function sortForPassages(list: Question[]): Question[] {
   // الحفاظ على علاقة السؤال بقطعته: ترتيب حسب الامتحان ثم القسم ثم رقم السؤال
@@ -126,9 +127,7 @@ export default function Drill() {
     return (
       <div className="mx-auto max-w-xl py-6">
         <Card className="text-center">
-          <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-accent/12 text-accent ring-1 ring-accent/25">
-            <Sparkles size={26} />
-          </span>
+          <Mascot name="mascot-girl-celebrate" className="mx-auto mb-2 h-24 w-auto" />
           <h1 className="text-lg font-extrabold">خلصت الجلسة</h1>
           <p className="mt-1 text-sm text-muted">
             راجعت {ar(questions.length)} سؤال — {ar(answeredCount)} منهم بإجابة.

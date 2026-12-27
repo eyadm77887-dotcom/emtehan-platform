@@ -18,10 +18,7 @@ import Plan from './pages/Plan'
 import Notes from './pages/Notes'
 import More from './pages/More'
 import Profile from './pages/Profile'
-import { EmptyState } from './components/ui'
-import { DoodlePlane } from './components/doodles'
-import { Link } from 'react-router-dom'
-import { Compass } from 'lucide-react'
+import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
@@ -45,22 +42,7 @@ export default function App() {
         <Route path="/notes" element={<Notes />} />
         <Route path="/more" element={<More />} />
         <Route path="/profile" element={<Profile />} />
-        <Route
-          path="*"
-          element={
-            <EmptyState
-              art={<DoodlePlane />}
-              icon={<Compass size={22} />}
-              title="الصفحة مش موجودة"
-              body="الرابط ده مش بيوصل لحاجة في المنصة."
-              action={
-                <Link to="/" className="btn-primary">
-                  الرئيسية
-                </Link>
-              }
-            />
-          }
-        />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </AppShell>
   )
