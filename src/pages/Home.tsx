@@ -17,9 +17,10 @@ import { useAppState } from '../storage/store'
 import { ar, formatDate, frac, pct } from '../utils/format'
 import { Bar, Card, ProgressLine, Ratio, SectionTitle, StatTile } from '../components/ui'
 import { ContactLink } from '../components/ContactLink'
-import { DoodlePaperPen, DoodleStack } from '../components/doodles'
+import { DoodleStack } from '../components/doodles'
 import { HabrHello } from '../components/Habr'
 import { ExamCard } from '../components/ExamCard'
+import { Sticker } from '../components/Sticker'
 
 export default function Home() {
   const state = useAppState()
@@ -69,7 +70,7 @@ export default function Home() {
               <span className="t-meta">
                 {META.grade} · {META.term}
               </span>
-              <DoodlePaperPen className="doodle ml-auto h-12 w-12 shrink-0 lg:hidden" />
+              <Sticker name="paperPen" className="ml-auto h-11 w-auto shrink-0 lg:hidden" />
             </div>
 
             <div className="mt-3.5 flex items-start gap-3.5">
@@ -127,7 +128,7 @@ export default function Home() {
           <div className="hidden items-center justify-center lg:flex">
             <div className="relative grid place-items-center">
               <span className="ruled absolute inset-x-[-8px] inset-y-2 opacity-45" aria-hidden="true" />
-              <DoodlePaperPen className="doodle relative h-32 w-32" />
+              <Sticker name="paperPen" className="relative h-32 w-auto drop-shadow-[0_1px_0_rgba(0,0,0,0.03)]" />
             </div>
           </div>
 

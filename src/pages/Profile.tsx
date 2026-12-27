@@ -17,6 +17,7 @@ import { setProfileName, useAppState } from '../storage/store'
 import { ar, formatDateTime, formatDuration, frac, pct } from '../utils/format'
 import { Bar, Card, EmptyState, PageHeader, Ring, StatTile } from '../components/ui'
 import { DoodleCoffee } from '../components/doodles'
+import { Sticker } from '../components/Sticker'
 
 export default function Profile() {
   const state = useAppState()
@@ -65,7 +66,7 @@ export default function Profile() {
             <Flame size={14} className="text-warn" />
             {ar(ov.streak)} يوم متتالي
           </div>
-          <DoodleCoffee className="doodle order-last hidden h-14 w-14 shrink-0 sm:block" />
+          <Sticker name="notebook" className="order-last hidden h-16 w-auto shrink-0 sm:block" />
         </div>
 
         <div className="mt-4 border-t border-line/60 pt-4">

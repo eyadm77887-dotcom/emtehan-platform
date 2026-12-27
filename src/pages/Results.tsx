@@ -22,6 +22,7 @@ import { PassageBody } from '../components/PassagePanel'
 import type { ExamResult, Question } from '../types'
 import { DoodleCheck } from '../components/doodles'
 import { HabrResult } from '../components/Habr'
+import { Sticker } from '../components/Sticker'
 
 type Filter = 'all' | 'wrong' | 'correct' | 'blank' | 'written'
 
@@ -128,7 +129,7 @@ export default function Results() {
           ورقة مصحّحة
         </span>
         <div className="relative flex flex-wrap items-center gap-6">
-          <DoodleCheck className="doodle order-last hidden h-16 w-16 shrink-0 sm:block" />
+          <Sticker name="paperStamp" className="order-last hidden h-[76px] w-auto shrink-0 sm:block" />
           <Ring
             value={(result.correct / Math.max(1, result.mcqTotal)) * 100}
             size={132}

@@ -21,6 +21,7 @@ import { cn, Modal } from './ui'
 import { QuestionCard } from './QuestionCard'
 import { QuestionNav } from './QuestionNav'
 import { FontControls, PassageBody } from './PassagePanel'
+import { Sticker } from './Sticker'
 
 interface Props {
   heading: string
@@ -211,6 +212,12 @@ export function SessionView({
             }
             showModelAnswer={mode === 'practice' && !!answer?.text?.trim()}
           />
+
+          {!passage ? (
+            <div className="mt-3 flex justify-start">
+              <Sticker name="paperQuestions" className="h-16 w-auto opacity-95 sm:h-20" />
+            </div>
+          ) : null}
 
           {footerNote ? <p className="mt-3 text-center text-[11px] text-muted">{footerNote}</p> : null}
         </div>
