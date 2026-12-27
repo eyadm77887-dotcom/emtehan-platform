@@ -13,6 +13,7 @@ const initialState: AppState = {
   history: [],
   favorites: [],
   mistakes: {},
+  reviews: {},
   daily: {},
   highlights: {},
 }
@@ -30,6 +31,7 @@ function load(): AppState {
       history: parsed.history ?? [],
       favorites: parsed.favorites ?? [],
       mistakes: parsed.mistakes ?? {},
+      reviews: parsed.reviews ?? {},
       daily: parsed.daily ?? {},
       highlights: parsed.highlights ?? {},
       qScale: typeof parsed.qScale === 'number' ? parsed.qScale : 1,
@@ -235,6 +237,48 @@ export function setAnswer(
   if (shouldCount) recordDaily(1, opts.correct ? 1 : 0)
 }
 
+/* ============ المراجعة المتباعدة ============ */
+
+/** أيام الانتظار بعد كل صندوق إتقان */
+export const REVIEW_DAYS = [0, 1, 3, 7, 16]
+export const REVIEW_BOXES = REVIEW_DAYS.length
+const DAY_MS = 86400000
+
+export function recordReview(questionId: string, correct: boolean) {
+  setState((s) => {
+    const prev = s.reviews[questionId]
+    const box = correct ? Math.min(REVIEW_BOXES - 1, (prev?.box ?? 0) + 1) : 0
+    const dueAt = Date.now() + REVIEW_DAYS[box] * DAY_MS
+    return {
+      ...s,
+      reviews: {
+        ...s.reviews,
+        [questionId]: {
+          box,
+          dueAt,
+          lastAt: Date.now(),
+          lapses: (prev?.lapses ?? 0) + (correct ? 0 : 1),
+        },
+      },
+    }
+  })
+}
+
+/** إرجاع سؤال للصفر من غير ما يتمسح سجله */
+export function resetReview(questionId: string) {
+  setState((s) => {
+    const prev = s.reviews[questionId]
+    if (!prev) return s
+    return {
+      ...s,
+      reviews: {
+        ...s.reviews,
+        [questionId]: { ...prev, box: 0, dueAt: Date.now(), lastAt: Date.now() },
+      },
+    }
+  })
+}
+
 /** محاولة في جلسة تدريب غير محفوظة */
 export function recordAttempt(questionId: string, correct: boolean) {
   setState((s) => {
@@ -291,7 +335,22 @@ export function submitResult(result: ExamResult) {
   setState((s) => {
     const prev = s.progress[result.examId]
     const mistakes = { ...s.mistakes }
+    const reviews = { ...s.reviews }
     for (const [qid, entry] of Object.entries(result.perQuestion)) {
+      if (entry.status === 'wrong') {
+        reviews[qid] = { box: 0, dueAt: Date.now(), lastAt: Date.now(), lapses: (reviews[qid]?.lapses ?? 0) + 1 }
+      } else if (entry.status === 'correct') {
+        const prevReview = reviews[qid]
+        if (prevReview) {
+          const box = Math.min(REVIEW_BOXES - 1, prevReview.box + 1)
+          reviews[qid] = {
+            box,
+            dueAt: Date.now() + REVIEW_DAYS[box] * DAY_MS,
+            lastAt: Date.now(),
+            lapses: prevReview.lapses,
+          }
+        }
+      }
       if (entry.status === 'wrong') {
         mistakes[qid] = {
           count: (mistakes[qid]?.count ?? 0) + 1,
@@ -306,6 +365,7 @@ export function submitResult(result: ExamResult) {
       ...s,
       history: [result, ...s.history],
       mistakes,
+      reviews,
       progress: prev
         ? {
             ...s.progress,

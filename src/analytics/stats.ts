@@ -280,3 +280,39 @@ export function unresolvedMistakeGroups(state: AppState): MistakeGroup[] {
   }
   return [...map.values()].sort((a, b) => b.questions.length - a.questions.length)
 }
+
+/* ============ المراجعة المتباعدة ============ */
+
+export function dueReviewQuestions(state: AppState, now = Date.now()): Question[] {
+  return Object.entries(state.reviews)
+    .filter(([, r]) => r.dueAt <= now && r.box < 4)
+    .map(([id]) => questionById.get(id))
+    .filter((q): q is Question => !!q && q.kind !== 'written')
+    .sort((a, b) => (state.reviews[a.id]?.dueAt ?? 0) - (state.reviews[b.id]?.dueAt ?? 0))
+}
+
+export function masteredQuestions(state: AppState): Question[] {
+  return Object.entries(state.reviews)
+    .filter(([, r]) => r.box >= 3)
+    .map(([id]) => questionById.get(id))
+    .filter((q): q is Question => !!q)
+}
+
+export interface ReviewSummary {
+  due: number
+  learning: number
+  mastered: number
+  tracked: number
+}
+
+export function reviewSummary(state: AppState, now = Date.now()): ReviewSummary {
+  let due = 0
+  let learning = 0
+  let mastered = 0
+  for (const r of Object.values(state.reviews)) {
+    if (r.box >= 3) mastered += 1
+    else if (r.dueAt <= now) due += 1
+    else learning += 1
+  }
+  return { due, learning, mastered, tracked: Object.keys(state.reviews).length }
+}

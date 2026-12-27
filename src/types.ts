@@ -164,6 +164,14 @@ export interface ExamResult {
   perQuestion: Record<string, { choice?: string; text?: string; status: 'correct' | 'wrong' | 'blank' | 'written' }>
 }
 
+/** حالة المراجعة المتباعدة لسؤال */
+export interface ReviewState {
+  box: number
+  dueAt: number
+  lastAt: number
+  lapses: number
+}
+
 export interface HighlightRange {
   start: number
   end: number
@@ -180,6 +188,7 @@ export interface AppState {
   history: ExamResult[]
   favorites: string[]
   mistakes: Record<string, { count: number; lastAt: number; resolved: boolean }>
+  reviews: Record<string, ReviewState>
   daily: Record<string, { answered: number; correct: number }>
   highlights: Record<string, HighlightRange[]>
   lastActiveExam?: string

@@ -3,11 +3,12 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { CheckCircle2, FileWarning, Sparkles, XCircle } from 'lucide-react'
 import { allQuestions, getQuestion, questionsOfExam } from '../data/content'
 import {
+  dueReviewQuestions,
   favoriteQuestions,
   latestResult,
   unresolvedMistakeQuestions,
 } from '../analytics/stats'
-import { recordAttempt, toggleFavorite, useAppState } from '../storage/store'
+import { recordAttempt, recordReview, toggleFavorite, useAppState } from '../storage/store'
 import { evaluate } from '../scoring/score'
 import { ar, shuffle } from '../utils/format'
 import { SessionView } from '../components/SessionView'
@@ -56,6 +57,7 @@ export default function Drill() {
       return sortForPassages(unresolvedMistakeQuestions(state))
     }
     if (kind === 'saved') return sortForPassages(favoriteQuestions(state))
+    if (kind === 'review') return sortForPassages(dueReviewQuestions(state))
     if (kind === 'single') {
       const q = singleId ? getQuestion(singleId) : undefined
       return q ? [q] : []
@@ -162,7 +164,9 @@ export default function Drill() {
   }
 
   const title =
-    kind === 'wrong'
+    kind === 'review'
+      ? 'مراجعة النهارده'
+      : kind === 'wrong'
       ? 'مراجعة الأخطاء'
       : kind === 'saved'
         ? 'الأسئلة المحفوظة'
@@ -188,7 +192,10 @@ export default function Drill() {
           const isFilled = !!next.choice || !!(next.text && next.text.trim())
           if (wasEmpty && isFilled) {
             const correct = q.kind === 'mcq' ? next.choice === q.answerKey : true
-            if (q.kind === 'mcq') recordAttempt(q.id, !!correct)
+            if (q.kind === 'mcq') {
+              recordAttempt(q.id, !!correct)
+              recordReview(q.id, !!correct)
+            }
           }
           return { ...prev, [q.id]: next }
         })
