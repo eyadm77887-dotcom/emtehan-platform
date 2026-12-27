@@ -93,12 +93,12 @@ export default function Progress() {
 
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
         <Card>
-          <h3 className="mb-4 text-sm font-extrabold">الدقة لكل فرع</h3>
+          <h3 className="mb-4 t-section">الدقة لكل فرع</h3>
           <BranchBars items={branches} />
         </Card>
 
         <Card>
-          <h3 className="mb-3 text-sm font-extrabold">إكمال الامتحانات</h3>
+          <h3 className="mb-3 t-section">إكمال الامتحانات</h3>
           <div className="space-y-3">
             {exams.map((exam) => {
               const s = examProgressStats(exam, state)

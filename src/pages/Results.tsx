@@ -181,7 +181,7 @@ export default function Results() {
 
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <h3 className="mb-4 text-sm font-extrabold">الأداء لكل فرع</h3>
+          <h3 className="mb-4 t-section">الأداء لكل فرع</h3>
           <BranchBars items={branches} />
           <p className="mt-3 text-[10px] text-muted">
             المقالي (تعبير) مش داخل في نسبة الدقة لأنه بيتقيّم يدويًا.
@@ -190,7 +190,7 @@ export default function Results() {
 
         <div className="space-y-3 sm:space-y-4">
           <Card>
-            <h3 className="mb-3 text-sm font-extrabold">أقوى وأضعف فروع</h3>
+            <h3 className="mb-3 t-section">أقوى وأضعف فروع</h3>
             {scored.length === 0 ? (
               <p className="text-xs text-muted">محتاج تجاوب أسئلة الاختيار من متعدد الأول.</p>
             ) : (
@@ -220,7 +220,7 @@ export default function Results() {
           </Card>
 
           <Card>
-            <h3 className="mb-3 text-sm font-extrabold">مقارنة بالمحاولات السابقة</h3>
+            <h3 className="mb-3 t-section">مقارنة بالمحاولات السابقة</h3>
             {prev.length === 0 ? (
               <p className="text-xs text-muted">دي أول محاولة ليك في الامتحان ده.</p>
             ) : (
@@ -244,7 +244,7 @@ export default function Results() {
 
       <Card>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-extrabold">مراجعة سؤال بسؤال</h3>
+          <h3 className="t-section">مراجعة سؤال بسؤال</h3>
           <div className="no-scrollbar flex gap-1.5 overflow-x-auto">
             {(
               [

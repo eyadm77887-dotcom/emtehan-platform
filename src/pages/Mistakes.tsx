@@ -63,7 +63,7 @@ export default function Mistakes() {
           {[...byExam.entries()].map(([title, items]) => (
             <Card key={title}>
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-sm font-extrabold">{title}</h3>
+                <h3 className="t-section">{title}</h3>
                 <span className="num chip">{ar(items.length)} سؤال</span>
               </div>
               <div className="space-y-2">

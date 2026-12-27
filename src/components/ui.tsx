@@ -291,7 +291,7 @@ export function Modal({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between gap-3">
-              <h3 className="text-base font-extrabold">{title}</h3>
+              <h3 className="t-section">{title}</h3>
               <button
                 onClick={onClose}
                 className="grid h-9 w-9 place-items-center rounded-xl border border-line/50 text-muted transition hover:text-ink"
@@ -325,7 +325,7 @@ export function EmptyState({
       <span className="grid h-12 w-12 place-items-center rounded-[3px] border border-line bg-surface2 text-ink">
         {icon}
       </span>
-      <h3 className="text-base font-extrabold">{title}</h3>
+      <h3 className="t-section">{title}</h3>
       <p className="max-w-sm text-sm leading-6 text-muted">{body}</p>
       {action}
     </div>

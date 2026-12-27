@@ -64,7 +64,7 @@ export default function More() {
 
         <div className="space-y-3 sm:space-y-4">
           <Card>
-            <h3 className="mb-3 text-sm font-extrabold">الإعدادات</h3>
+            <h3 className="mb-3 t-section">الإعدادات</h3>
 
             <div className="flex items-center justify-between border-b border-line/40 py-2.5">
               <span className="flex items-center gap-2 text-[12px] font-bold">
@@ -111,7 +111,7 @@ export default function More() {
           </Card>
 
           <Card>
-            <h3 className="mb-2 flex items-center gap-2 text-sm font-extrabold">
+            <h3 className="mb-2 flex items-center gap-2 t-section">
               <Database size={15} className="text-accent" /> بياناتك
             </h3>
             <p className="mb-3 text-[11px] leading-6 text-muted">
@@ -129,7 +129,7 @@ export default function More() {
           </Card>
 
           <Card>
-            <h3 className="mb-1 text-sm font-extrabold">عن المنصة</h3>
+            <h3 className="mb-1 t-section">عن المنصة</h3>
             <p className="text-[11px] leading-6 text-muted">
               <span className="font-bold text-ink">إتقان</span> — منصة مراجعة اللغة العربية
               <br />

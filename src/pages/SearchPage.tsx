@@ -113,7 +113,7 @@ export default function SearchPage() {
 
           {passageHits.length > 0 ? (
             <Card className="mt-4">
-              <h3 className="mb-2 text-sm font-extrabold">قطع فيها الكلمة</h3>
+              <h3 className="mb-2 t-section">قطع فيها الكلمة</h3>
               <div className="space-y-2">
                 {passageHits.map((p) => (
                   <div key={p.id} className="rounded-xl border border-line/40 bg-surface2/30 p-2.5">

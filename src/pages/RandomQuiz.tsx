@@ -47,7 +47,7 @@ export default function RandomQuiz() {
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2 space-y-4">
           <div>
-            <h3 className="mb-2 text-sm font-extrabold">عدد الأسئلة</h3>
+            <h3 className="mb-2 t-section">عدد الأسئلة</h3>
             <div className="flex flex-wrap gap-1.5">
               {[10, 20, 30, 50, 100].map((n) => (
                 <button
@@ -62,7 +62,7 @@ export default function RandomQuiz() {
           </div>
 
           <div>
-            <h3 className="mb-2 text-sm font-extrabold">الفروع</h3>
+            <h3 className="mb-2 t-section">الفروع</h3>
             <div className="flex flex-wrap gap-1.5">
               {branches.map((b) => (
                 <button
@@ -77,7 +77,7 @@ export default function RandomQuiz() {
           </div>
 
           <div>
-            <h3 className="mb-2 text-sm font-extrabold">الدروس</h3>
+            <h3 className="mb-2 t-section">الدروس</h3>
             <div className="flex flex-wrap gap-1.5">
               {lessons.map((l) => (
                 <button
@@ -92,7 +92,7 @@ export default function RandomQuiz() {
           </div>
 
           <div>
-            <h3 className="mb-2 text-sm font-extrabold">الامتحانات</h3>
+            <h3 className="mb-2 t-section">الامتحانات</h3>
             <div className="flex flex-wrap gap-1.5">
               {exams.map((e) => (
                 <button
@@ -109,7 +109,7 @@ export default function RandomQuiz() {
 
         <Card className="flex flex-col justify-between">
           <div>
-            <h3 className="mb-2 text-sm font-extrabold">الاختبار</h3>
+            <h3 className="mb-2 t-section">الاختبار</h3>
             <div className="space-y-2 text-[12px] font-semibold text-muted">
               <div className="flex justify-between">
                 <span>أسئلة متاحة</span>

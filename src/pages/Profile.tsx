@@ -127,7 +127,7 @@ export default function Profile() {
       {/* التقدم في كل امتحان */}
       <Card>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-base font-extrabold">تقدمك في المنهج</h3>
+          <h3 className="t-section">تقدمك في المنهج</h3>
           <Link to="/progress" className="text-[11px] font-bold text-accent hover:underline">
             تفاصيل أكتر
           </Link>
@@ -155,7 +155,7 @@ export default function Profile() {
       {/* سجل الامتحانات */}
       <Card>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-base font-extrabold">آخر الامتحانات المسلّمة</h3>
+          <h3 className="t-section">آخر الامتحانات المسلّمة</h3>
           <Link to="/results" className="text-[11px] font-bold text-accent hover:underline">
             سجل النتائج كامل
           </Link>

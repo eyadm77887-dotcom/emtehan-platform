@@ -67,7 +67,7 @@ export default function Plan() {
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-extrabold">هدف النهارده</h3>
+            <h3 className="t-section">هدف النهارده</h3>
             <p className="num mt-1 text-[12px] text-muted">
               {ar(ov.todayAnswered)} من {ar(ov.goal)} سؤال ·{' '}
               {ov.goalPct >= 100 ? 'خلصت الهدف' : 'فاضل ' + ar(Math.max(0, ov.goal - ov.todayAnswered))}
@@ -141,7 +141,7 @@ export default function Plan() {
 
       <Card>
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="flex items-center gap-2 text-sm font-extrabold">
+          <h3 className="flex items-center gap-2 t-section">
             <CalendarDays size={16} className="text-accent" /> خطة ٧ أيام
           </h3>
           <span className="num text-[10px] font-bold text-muted">
