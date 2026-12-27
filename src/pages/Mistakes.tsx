@@ -5,6 +5,7 @@ import { useAppState } from '../storage/store'
 import { ar } from '../utils/format'
 import { Card, EmptyState, PageHeader } from '../components/ui'
 import type { Question } from '../types'
+import { DoodleBook, DoodleHandPencil } from '../components/doodles'
 
 export default function Mistakes() {
   const state = useAppState()
@@ -20,6 +21,7 @@ export default function Mistakes() {
   return (
     <div>
       <PageHeader
+        mark={<DoodleHandPencil />}
         icon={<FileWarning size={20} />}
         title="مراجعة الأخطاء"
         subtitle="الأسئلة اللي جاوبتها غلط ولسه محتاجة مراجعة — بتفضل هنا لحد ما تظبطها"
@@ -34,6 +36,7 @@ export default function Mistakes() {
 
       {list.length === 0 ? (
         <EmptyState
+          art={<DoodleBook />}
           icon={<FileWarning size={22} />}
           title="مفيش أخطاء معلّقة"
           body="أول ما تجاوب سؤال غلط في امتحان أو مراجعة، هيتسجل هنا تلقائيًا."

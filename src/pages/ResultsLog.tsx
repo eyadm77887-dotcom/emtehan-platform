@@ -5,6 +5,7 @@ import { examAverage } from '../analytics/stats'
 import { ar, formatDateTime, formatDuration, frac, pct } from '../utils/format'
 import { Bar, Card, EmptyState, PageHeader, StatTile } from '../components/ui'
 import { getExam } from '../data/content'
+import { DoodleCheck, DoodleStack } from '../components/doodles'
 
 export default function ResultsLog() {
   const state = useAppState()
@@ -18,6 +19,7 @@ export default function ResultsLog() {
   return (
     <div>
       <PageHeader
+        mark={<DoodleCheck />}
         icon={<BarChart3 size={20} />}
         title="سجل النتائج"
         subtitle="كل محاولة سلمتها — بالدرجة والوقت والتاريخ"
@@ -58,6 +60,7 @@ export default function ResultsLog() {
 
       {history.length === 0 ? (
         <EmptyState
+          art={<DoodleStack />}
           icon={<BarChart3 size={22} />}
           title="مفيش نتائج لسه"
           body="أول ما تسلّم امتحان، النتيجة بتتسجل هنا تلقائيًا."

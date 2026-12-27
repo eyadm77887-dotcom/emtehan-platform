@@ -13,6 +13,7 @@ import { useAppState } from '../storage/store'
 import { ar, frac, pct } from '../utils/format'
 import { Bar, Card, PageHeader, StatTile } from '../components/ui'
 import { BranchBars, DailyBars, LineChart } from '../components/charts'
+import { DoodleStack } from '../components/doodles'
 
 export default function Progress() {
   const state = useAppState()
@@ -24,6 +25,7 @@ export default function Progress() {
   return (
     <div className="space-y-6">
       <PageHeader
+        mark={<DoodleStack />}
         icon={<TrendingUp size={20} />}
         title="متابعة التقدم"
         subtitle="كل رقم هنا محسوب من نشاطك الحقيقي — مفيش أرقام وهمية"

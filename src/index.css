@@ -106,7 +106,8 @@ html.dark body::before { mix-blend-mode: screen; opacity: 0.035; }
     box-shadow:
       3px 3px 0 -1px rgb(var(--c-surface2)),
       3px 3px 0 0 rgb(var(--c-line) / 0.75),
-      0 18px 34px -28px rgb(var(--c-ink) / 0.55);
+      0 2px 4px -3px rgb(var(--c-ink) / 0.22),
+      0 16px 30px -24px rgb(var(--c-ink) / 0.5);
   }
   .card-solid { @apply card bg-surface; }
 
@@ -179,6 +180,36 @@ html.dark body::before { mix-blend-mode: screen; opacity: 0.035; }
     @apply inline-flex items-center gap-1 text-[11.5px] font-bold text-ink;
   }
   .tile-action:hover { color: rgb(var(--c-cta)); text-decoration: underline; }
+
+  /* ============ ورق على مكتب ============ */
+  /* خطوط مسطرة خفيفة جدًا — بتتحط ورا رسمة أو مساحة فاضية، مش ورا نص */
+  .ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 25px,
+      rgb(var(--c-line) / 0.32) 25px 26px
+    );
+  }
+  /* هامش ورقة: خط رفيع على حرف البطاقة */
+  .margin-rule {
+    position: relative;
+  }
+  .margin-rule::after {
+    content: '';
+    position: absolute;
+    inset-block: 10px;
+    inset-inline-start: 14px;
+    width: 1px;
+    background: rgb(var(--c-cta) / 0.28);
+    pointer-events: none;
+  }
+  /* رسمة في بلاطة إحصائية أو هيدر */
+  .doodle {
+    color: rgb(var(--c-ink) / 0.88);
+  }
+  html.dark .doodle {
+    color: rgb(var(--c-ink) / 0.9);
+  }
 
   .btn {
     @apply inline-flex select-none items-center justify-center gap-2 rounded-[3px] px-4 py-2.5 text-sm font-semibold transition;
@@ -271,6 +302,69 @@ html.dark body::before { mix-blend-mode: screen; opacity: 0.035; }
   .rule { border-bottom: 1px solid rgb(var(--c-line) / 0.9); }
   .rule-dashed { border-bottom: 1px dashed rgb(var(--c-line)); }
   .correction { text-decoration: underline; text-decoration-color: rgb(var(--c-accent2)); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+}
+
+/* ============ «حبر» — حركات هادية ============ */
+@keyframes habr-blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.12); }
+}
+@keyframes habr-wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-16deg); }
+  50% { transform: rotate(5deg); }
+  75% { transform: rotate(-12deg); }
+}
+@keyframes habr-hop {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+  55% { transform: translateY(0); }
+  75% { transform: translateY(-3px); }
+}
+.habr { overflow: visible; }
+.habr-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: habr-blink 7s ease-in-out infinite;
+}
+.habr-arm {
+  transform-box: fill-box;
+  transform-origin: 15% 85%;
+  animation: habr-wave 1.8s ease-in-out 2;
+}
+.habr-hop { animation: habr-hop 1.6s ease-in-out 1; }
+.habr-listen { transform: rotate(-3deg); }
+@media (prefers-reduced-motion: reduce) {
+  .habr-eyes, .habr-arm, .habr-hop { animation: none !important; }
+}
+
+/* ============ الرسم بالحبر ============ */
+.draw-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-in 900ms ease-out 120ms forwards;
+}
+@keyframes draw-in {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* خط بيرسم نفسه عند الهوفر بس */
+.draw-hover {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.group:hover .draw-hover,
+.group:focus-visible .draw-hover {
+  animation: draw-in 700ms ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .draw-path,
+  .group:hover .draw-hover,
+  .group:focus-visible .draw-hover {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
 }
 
 .passage-mark {

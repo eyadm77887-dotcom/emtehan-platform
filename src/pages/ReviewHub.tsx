@@ -5,6 +5,7 @@ import { favoriteQuestions, unresolvedMistakeQuestions } from '../analytics/stat
 import { useAppState } from '../storage/store'
 import { ar, frac } from '../utils/format'
 import { Card, PageHeader } from '../components/ui'
+import { DoodleBook } from '../components/doodles'
 
 export default function ReviewHub() {
   const state = useAppState()
@@ -14,6 +15,7 @@ export default function ReviewHub() {
   return (
     <div>
       <PageHeader
+        mark={<DoodleBook />}
         icon={<Repeat size={20} />}
         title="وضع المراجعة"
         subtitle="تصحيح فوري بعد كل إجابة، شرح لو موجود، وإعادة السؤال — من غير ما تشوف الإجابة قبل ما تحاول"

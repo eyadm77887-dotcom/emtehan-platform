@@ -4,6 +4,7 @@ import { Shuffle, Sparkles } from 'lucide-react'
 import { allQuestions, branches, exams, lessons } from '../data/content'
 import { ar } from '../utils/format'
 import { Card, PageHeader, cn } from '../components/ui'
+import { DoodlePlane } from '../components/doodles'
 
 export default function RandomQuiz() {
   const navigate = useNavigate()
@@ -39,6 +40,7 @@ export default function RandomQuiz() {
   return (
     <div>
       <PageHeader
+        mark={<DoodlePlane />}
         icon={<Sparkles size={20} />}
         title="اختبار عشوائي"
         subtitle="أسئلة عشوائية من المنهج كله — وكل سؤال بيظهر مع القطعة بتاعته زي الامتحان بالظبط"

@@ -5,12 +5,14 @@ import { useAppState } from '../storage/store'
 import { ar } from '../utils/format'
 import { ExamCard } from '../components/ExamCard'
 import { Notice, PageHeader } from '../components/ui'
+import { DoodleCalendar } from '../components/doodles'
 
 export default function Exams() {
   const state = useAppState()
   return (
     <div>
       <PageHeader
+        mark={<DoodleCalendar />}
         icon={<ClipboardList size={20} />}
         title="الامتحانات"
         subtitle={ar(exams.length) + ' امتحانات من كتاب الامتحان ' + META.year + ' — ' + ar(TOTAL_QUESTIONS) + ' سؤال بمفاتيحها'}

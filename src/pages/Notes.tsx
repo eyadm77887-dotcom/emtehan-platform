@@ -3,6 +3,7 @@ import { BookOpen, Info } from 'lucide-react'
 import { REVIEW_FLAGS } from '../data/content'
 import { ar } from '../utils/format'
 import { Card, Notice, PageHeader, cn } from '../components/ui'
+import { DoodleCoffee } from '../components/doodles'
 
 export default function Notes() {
   const [filter, setFilter] = useState<'book' | 'source'>('book')
@@ -13,6 +14,7 @@ export default function Notes() {
   return (
     <div>
       <PageHeader
+        mark={<DoodleCoffee />}
         icon={<BookOpen size={20} />}
         title="ملاحظات على الكتاب"
         subtitle="مواضع فيها أخطاء مطبعية أو ضبط مش واضح في الكتاب — اتسجلت زي ما هي، والمحتوى نفسه ما اتعدلش"

@@ -16,6 +16,7 @@ import { examProgressStats, overview } from '../analytics/stats'
 import { setProfileName, useAppState } from '../storage/store'
 import { ar, formatDateTime, formatDuration, frac, pct } from '../utils/format'
 import { Bar, Card, EmptyState, PageHeader, Ring, StatTile } from '../components/ui'
+import { DoodleCoffee } from '../components/doodles'
 
 export default function Profile() {
   const state = useAppState()
@@ -36,6 +37,7 @@ export default function Profile() {
   return (
     <div className="space-y-6">
       <PageHeader
+        mark={<DoodleCoffee />}
         icon={<UserRound size={20} />}
         title="ملفي"
         subtitle="كل الأرقام هنا محسوبة من نشاطك الحقيقي على المنصة"
@@ -63,6 +65,7 @@ export default function Profile() {
             <Flame size={14} className="text-warn" />
             {ar(ov.streak)} يوم متتالي
           </div>
+          <DoodleCoffee className="doodle order-last hidden h-14 w-14 shrink-0 sm:block" />
         </div>
 
         <div className="mt-4 border-t border-line/60 pt-4">
@@ -162,6 +165,7 @@ export default function Profile() {
         </div>
         {finished.length === 0 ? (
           <EmptyState
+          art={<DoodleCoffee />}
             icon={<BookOpen size={22} />}
             title="لسه ما سلّمتش امتحان"
             body="أول ما تسلّم امتحان، درجتك وتاريخك هيظهروا هنا."

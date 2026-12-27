@@ -13,6 +13,7 @@ import { ar, shuffle } from '../utils/format'
 import { SessionView } from '../components/SessionView'
 import { Card, EmptyState, PageHeader } from '../components/ui'
 import type { AnswerState, Question } from '../types'
+import { DoodleHandPencil } from '../components/doodles'
 
 function sortForPassages(list: Question[]): Question[] {
   // الحفاظ على علاقة السؤال بقطعته: ترتيب حسب الامتحان ثم القسم ثم رقم السؤال
@@ -90,8 +91,10 @@ export default function Drill() {
   if (questions.length === 0) {
     return (
       <div>
-        <PageHeader icon={<FileWarning size={20} />} title="جلسة مراجعة" />
+        <PageHeader
+        mark={<DoodleHandPencil />} icon={<FileWarning size={20} />} title="جلسة مراجعة" />
         <EmptyState
+          art={<DoodleHandPencil />}
           icon={<CheckCircle2 size={22} />}
           title="مفيش أسئلة في الجلسة دي"
           body="ممكن تكون خلصت كل أخطائك أو لسه ما حفظتش أسئلة. جرّب بنك الأسئلة أو اختبار عشوائي."

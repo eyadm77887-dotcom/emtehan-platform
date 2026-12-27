@@ -19,6 +19,7 @@ import Notes from './pages/Notes'
 import More from './pages/More'
 import Profile from './pages/Profile'
 import { EmptyState } from './components/ui'
+import { DoodlePlane } from './components/doodles'
 import { Link } from 'react-router-dom'
 import { Compass } from 'lucide-react'
 
@@ -48,6 +49,7 @@ export default function App() {
           path="*"
           element={
             <EmptyState
+              art={<DoodlePlane />}
               icon={<Compass size={22} />}
               title="الصفحة مش موجودة"
               body="الرابط ده مش بيوصل لحاجة في المنصة."

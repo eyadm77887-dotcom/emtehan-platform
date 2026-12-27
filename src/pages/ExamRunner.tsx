@@ -16,6 +16,7 @@ import { buildResult } from '../scoring/score'
 import { ar } from '../utils/format'
 import { SessionView } from '../components/SessionView'
 import { EmptyState, Modal, Notice } from '../components/ui'
+import { DoodleCheck } from '../components/doodles'
 
 export default function ExamRunner() {
   const { examId } = useParams()
@@ -81,6 +82,7 @@ export default function ExamRunner() {
   if (!exam) {
     return (
       <EmptyState
+          art={<DoodleCheck />}
         icon={<ArrowRight size={22} />}
         title="الامتحان مش موجود"
         body="الرابط ده مش بيوصل لامتحان في المنصة."

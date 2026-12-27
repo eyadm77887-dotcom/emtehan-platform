@@ -18,6 +18,7 @@ import { exportState, resetAll, setFontSize, setGoal, setTheme, useAppState } fr
 import { META, TOTAL_QUESTIONS, exams } from '../data/content'
 import { ar } from '../utils/format'
 import { Card, Modal, PageHeader } from '../components/ui'
+import { DoodleCoffee } from '../components/doodles'
 
 export default function More() {
   const state = useAppState()
@@ -43,7 +44,8 @@ export default function More() {
 
   return (
     <div>
-      <PageHeader icon={<Info size={20} />} title="المزيد" subtitle="أدوات وإعدادات المنصة" />
+      <PageHeader
+        mark={<DoodleCoffee />} icon={<Info size={20} />} title="المزيد" subtitle="أدوات وإعدادات المنصة" />
 
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
         <Card className="!p-2">

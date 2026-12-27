@@ -5,6 +5,7 @@ import { allQuestions, passages } from '../data/content'
 import { toggleFavorite, useAppState } from '../storage/store'
 import { ar } from '../utils/format'
 import { Card, PageHeader } from '../components/ui'
+import { DoodlePlane } from '../components/doodles'
 
 export default function SearchPage() {
   const state = useAppState()
@@ -29,6 +30,7 @@ export default function SearchPage() {
   return (
     <div>
       <PageHeader
+        mark={<DoodlePlane />}
         icon={<Search size={20} />}
         title="بحث في الأسئلة"
         subtitle="دوّر في نص الأسئلة والخيارات ونصوص القطع — البحث بيشتغل على المحتوى كله"

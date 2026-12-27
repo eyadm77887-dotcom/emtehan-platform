@@ -17,6 +17,8 @@ import { useAppState } from '../storage/store'
 import { ar, formatDate, frac, pct } from '../utils/format'
 import { Bar, Card, ProgressLine, Ratio, SectionTitle, StatTile } from '../components/ui'
 import { ContactLink } from '../components/ContactLink'
+import { DoodlePaperPen, DoodleStack } from '../components/doodles'
+import { HabrHello } from '../components/Habr'
 import { ExamCard } from '../components/ExamCard'
 
 export default function Home() {
@@ -51,9 +53,14 @@ export default function Home() {
         </Link>
       </div>
 
+      {/* حبر بيسلّم */}
+      <div className="-mt-1">
+        <HabrHello />
+      </div>
+
       {/* الامتحان الحالي — الرقم والزرار هو نقطة التركيز */}
       <section className="card-lead p-5 sm:p-7">
-        <div className="grid gap-5 lg:grid-cols-[1fr_20rem] lg:items-center lg:gap-8">
+        <div className="grid gap-5 lg:grid-cols-[1fr_9rem_20rem] lg:items-center lg:gap-7">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
               <span className="chip">
@@ -62,6 +69,7 @@ export default function Home() {
               <span className="t-meta">
                 {META.grade} · {META.term}
               </span>
+              <DoodlePaperPen className="doodle ml-auto h-12 w-12 shrink-0 lg:hidden" />
             </div>
 
             <div className="mt-3.5 flex items-start gap-3.5">
@@ -113,6 +121,13 @@ export default function Home() {
                   )
                 }
               />
+            </div>
+          </div>
+
+          <div className="hidden items-center justify-center lg:flex">
+            <div className="relative grid place-items-center">
+              <span className="ruled absolute inset-x-[-8px] inset-y-2 opacity-45" aria-hidden="true" />
+              <DoodlePaperPen className="doodle relative h-32 w-32" />
             </div>
           </div>
 
@@ -217,6 +232,7 @@ export default function Home() {
       <div>
         <SectionTitle
           title="الامتحانات"
+          mark={<DoodleStack />}
           hint={'خمسة امتحانات · ' + ar(TOTAL_QUESTIONS) + ' سؤال'}
           action={
             <Link to="/exams" className="flex items-center gap-1 text-[11.5px] font-bold text-cta hover:underline">

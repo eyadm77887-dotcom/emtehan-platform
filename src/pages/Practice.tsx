@@ -6,6 +6,7 @@ import { setAnswer, setCurrentIndex, useAppState } from '../storage/store'
 import { ar } from '../utils/format'
 import { SessionView } from '../components/SessionView'
 import { EmptyState } from '../components/ui'
+import { DoodleBook, DoodlePlane } from '../components/doodles'
 
 export default function Practice() {
   const { examId } = useParams()
@@ -19,6 +20,7 @@ export default function Practice() {
   if (!exam) {
     return (
       <EmptyState
+          art={<DoodleBook />}
         icon={<ArrowRight size={22} />}
         title="الامتحان مش موجود"
         body="اختار امتحان من القائمة."

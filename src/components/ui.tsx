@@ -1,6 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { X, ChevronLeft, AlertCircle, ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { SketchUnderline } from './doodles'
+import { Habr } from './Habr'
 import type { ReactNode } from 'react'
 import { useEffect } from 'react'
 import { ar as arValue, frac, pct } from '../utils/format'
@@ -26,11 +28,14 @@ export function PageHeader({
   title,
   subtitle,
   icon,
+  mark,
   actions,
 }: {
   title: string
   subtitle?: string
   icon?: ReactNode
+  /** رسمة يد صغيرة جنب العنوان */
+  mark?: ReactNode
   actions?: ReactNode
 }) {
   return (
@@ -42,8 +47,12 @@ export function PageHeader({
           </span>
         ) : null}
         <div>
-          <h1 className="t-page">{title}</h1>
-          {subtitle ? <p className="mt-1.5 max-w-2xl text-[13px] leading-6 text-muted">{subtitle}</p> : null}
+          <div className="flex items-end gap-2.5">
+            <h1 className="t-page">{title}</h1>
+            {mark ? <span className="doodle mb-0.5 block h-8 w-8 shrink-0 sm:h-9 sm:w-9">{mark}</span> : null}
+          </div>
+          <SketchUnderline className="mt-0.5 h-2 w-24 sm:w-28" />
+          {subtitle ? <p className="mt-2 max-w-2xl text-[13px] leading-6 text-muted">{subtitle}</p> : null}
         </div>
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
@@ -54,17 +63,23 @@ export function PageHeader({
 export function SectionTitle({
   title,
   hint,
+  mark,
   action,
 }: {
   title: string
   hint?: string
+  /** رسمة يد صغيرة جنب عنوان القسم */
+  mark?: ReactNode
   action?: ReactNode
 }) {
   return (
     <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-      <div>
-        <h2 className="t-section">{title}</h2>
-        {hint ? <p className="t-meta mt-0.5">{hint}</p> : null}
+      <div className="flex items-center gap-2.5">
+        {mark ? <span className="doodle block h-7 w-7 shrink-0">{mark}</span> : null}
+        <div>
+          <h2 className="t-section">{title}</h2>
+          {hint ? <p className="t-meta mt-0.5">{hint}</p> : null}
+        </div>
       </div>
       {action ? <div className="flex items-center gap-2">{action}</div> : null}
     </div>
@@ -311,21 +326,28 @@ export function Modal({
 
 export function EmptyState({
   icon,
+  art,
   title,
   body,
   action,
 }: {
-  icon: ReactNode
+  icon?: ReactNode
+  /** رسمة اليد اللي بتظهر في الحالة الفاضية */
+  art?: ReactNode
   title: string
   body: string
   action?: ReactNode
 }) {
   return (
-    <div className="card grid place-items-center gap-3 px-6 py-14 text-center">
-      <span className="grid h-12 w-12 place-items-center rounded-[3px] border border-line bg-surface2 text-ink">
-        {icon}
+    <div className="card margin-rule grid place-items-center gap-3 px-6 py-12 text-center">
+      <span className="doodle relative grid h-24 w-24 place-items-center">
+        <span className="ruled absolute inset-x-[-14px] inset-y-2 opacity-60" aria-hidden="true" />
+        {art ?? <span className="relative text-ink">{icon}</span>}
       </span>
-      <h3 className="t-section">{title}</h3>
+      <h3 className="t-section flex items-center justify-center gap-2">
+        <Habr pose="idle" className="h-7 w-7 shrink-0" />
+        <span>{title}</span>
+      </h3>
       <p className="max-w-sm text-sm leading-6 text-muted">{body}</p>
       {action}
     </div>

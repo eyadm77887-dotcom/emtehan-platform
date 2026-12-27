@@ -4,6 +4,7 @@ import { favoriteQuestions } from '../analytics/stats'
 import { toggleFavorite, useAppState } from '../storage/store'
 import { ar } from '../utils/format'
 import { Card, EmptyState, PageHeader } from '../components/ui'
+import { DoodlePlane } from '../components/doodles'
 
 export default function Saved() {
   const state = useAppState()
@@ -12,6 +13,7 @@ export default function Saved() {
   return (
     <div>
       <PageHeader
+        mark={<DoodlePlane />}
         icon={<Bookmark size={20} />}
         title="الأسئلة المحفوظة"
         subtitle="الأسئلة اللي حفظتها من وضع المراجعة أو بنك الأسئلة"
@@ -26,6 +28,7 @@ export default function Saved() {
 
       {list.length === 0 ? (
         <EmptyState
+          art={<DoodlePlane />}
           icon={<Bookmark size={22} />}
           title="مفيش أسئلة محفوظة"
           body="اضغط علامة الحفظ في أي سؤال في وضع المراجعة أو بنك الأسئلة وهتلاقيه هنا."

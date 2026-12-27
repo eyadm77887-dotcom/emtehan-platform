@@ -6,6 +6,7 @@ import { questionAnswer, questionStatus } from '../analytics/stats'
 import { toggleFavorite, useAppState } from '../storage/store'
 import { ar } from '../utils/format'
 import { Card, PageHeader, cn } from '../components/ui'
+import { DoodleStack } from '../components/doodles'
 
 export default function QuestionBank() {
   const state = useAppState()
@@ -42,6 +43,7 @@ export default function QuestionBank() {
   return (
     <div>
       <PageHeader
+        mark={<DoodleStack />}
         icon={<LayoutGrid size={20} />}
         title="بنك الأسئلة"
         subtitle={ar(allQuestions.length) + ' سؤال من الخمس امتحانات — فلتر بالمكان اللي عايز تراجعه'}

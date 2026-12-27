@@ -20,6 +20,8 @@ import { Card, EmptyState, PageHeader, Ring, cn } from '../components/ui'
 import { BranchBars } from '../components/charts'
 import { PassageBody } from '../components/PassagePanel'
 import type { ExamResult, Question } from '../types'
+import { DoodleCheck } from '../components/doodles'
+import { HabrResult } from '../components/Habr'
 
 type Filter = 'all' | 'wrong' | 'correct' | 'blank' | 'written'
 
@@ -40,6 +42,7 @@ export default function Results() {
   if (!exam) {
     return (
       <EmptyState
+          art={<DoodleCheck />}
         icon={<ArrowRight size={22} />}
         title="الامتحان مش موجود"
         body="اختار امتحان من القائمة."
@@ -55,8 +58,10 @@ export default function Results() {
   if (!result) {
     return (
       <div>
-        <PageHeader icon={<Target size={20} />} title={'نتيجة ' + exam.title} />
+        <PageHeader
+        mark={<DoodleCheck />} icon={<Target size={20} />} title={'نتيجة ' + exam.title} />
         <EmptyState
+          art={<DoodleCheck />}
           icon={<Clock3 size={22} />}
           title="لسه ما سلّمتش الامتحان ده"
           body="النتيجة بتظهر بعد التسليم. تقدر تكمّل الامتحان أو تراجع أسئلته الأول."
@@ -102,6 +107,7 @@ export default function Results() {
   return (
     <div className="space-y-6">
       <PageHeader
+        mark={<DoodleCheck />}
         icon={<Target size={20} />}
         title={'نتيجة ' + exam.title}
         subtitle={'اتسلّم ' + formatDateTime(result.submittedAt) + ' · الوقت ' + formatDuration(result.elapsedSec)}
@@ -122,6 +128,7 @@ export default function Results() {
           ورقة مصحّحة
         </span>
         <div className="relative flex flex-wrap items-center gap-6">
+          <DoodleCheck className="doodle order-last hidden h-16 w-16 shrink-0 sm:block" />
           <Ring
             value={(result.correct / Math.max(1, result.mcqTotal)) * 100}
             size={132}
@@ -176,6 +183,9 @@ export default function Results() {
               </span>
             </p>
           </div>
+        </div>
+        <div className="mt-4 border-t border-line pt-3.5">
+          <HabrResult pct={(result.correct / Math.max(1, result.mcqTotal)) * 100} />
         </div>
       </Card>
 
