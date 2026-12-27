@@ -48,12 +48,13 @@ export default function Home() {
 
       {/* كمّل آخر امتحان */}
       <div className="card relative overflow-hidden p-5 sm:p-6">
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-ink-line opacity-40" />
         <div className="relative flex flex-wrap items-center justify-between gap-5">
           <div className="min-w-0 flex-1">
             <span className="chip chip-active mb-2">
               <Play size={12} /> كمّل آخر امتحان
             </span>
-            <h2 className="text-lg font-extrabold sm:text-xl">{target.title}</h2>
+            <h2 className="book-title text-[22px] font-bold leading-9 sm:text-[26px]">{target.title}</h2>
             <p className="num mt-1 flex flex-wrap items-center gap-x-1.5 text-[12px] font-semibold text-muted">
               <span>وقفت عند سؤال {ar(Math.min((state.progress[target.id]?.currentIndex ?? 0) + 1, targetStats.total))}</span>
               <span>· خلّصت</span>
