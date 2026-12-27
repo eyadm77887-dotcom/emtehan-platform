@@ -77,7 +77,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Target size={13} /> الهدف اليومي
               </span>
               <span className="num text-accent">
-                {frac(ov.todayAnswered, ov.goal)}
+                {ov.goalPct >= 100 ? ar(ov.todayAnswered) : frac(ov.todayAnswered, ov.goal)}
               </span>
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-line/40">

@@ -172,7 +172,7 @@ export function SessionView({
           <div className="mb-4 hidden lg:mb-0 lg:block">
             <div className="card p-4 sm:p-5 lg:sticky lg:top-[6.5rem]">
               <div className="mb-2 flex items-center justify-between gap-2">
-                <h2 className="flex items-center gap-1.5 text-sm font-extrabold">
+                <h2 className="t-section flex items-center gap-1.5">
                   <BookOpen size={15} className="text-accent" /> القطعة
                 </h2>
                 <FontControls />

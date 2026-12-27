@@ -38,6 +38,10 @@
   --c-good: 30 92 72;         /* أخضر حبر */
   --c-bad: 182 64 54;         /* أحمر التصحيح */
   --c-warn: 158 108 40;       /* أوكر */
+  /* أحمر التصحيح في شغله: الفعل الأساسي */
+  --c-cta: 182 64 54;
+  --c-cta-hover: 158 52 43;
+  --c-cta-ink: 255 252 245;
   color-scheme: light;
 }
 
@@ -55,6 +59,9 @@ html.dark {
   --c-good: 130 178 148;
   --c-bad: 214 112 96;
   --c-warn: 214 170 92;
+  --c-cta: 214 112 96;
+  --c-cta-hover: 226 132 116;
+  --c-cta-ink: 26 22 18;
   color-scheme: dark;
 }
 
@@ -103,6 +110,76 @@ html.dark body::before { mix-blend-mode: screen; opacity: 0.035; }
   }
   .card-solid { @apply card bg-surface; }
 
+  /* ورقة القيادة: الامتحان الحالي — كعب أحمر على حرف الورقة */
+  .card-lead {
+    @apply card relative overflow-hidden;
+  }
+  .card-lead::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: rgb(var(--c-cta));
+  }
+
+  /* ============ سلّم الأحجام ============ */
+  /* عنوان الصفحة */
+  .t-page {
+    font-family: 'Qahwa', 'Noto Sans Arabic', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+  @media (min-width: 640px) {
+    .t-page { font-size: 1.875rem; line-height: 1.25; }
+  }
+  /* عنوان قسم داخل الصفحة */
+  .t-section {
+    font-family: 'Qahwa', 'Noto Sans Arabic', sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  /* نص عادي */
+  .t-body { font-size: 0.875rem; line-height: 1.85; }
+  /* بيانات صغيرة (تاريخ، عدد أسئلة، تسميات) — دايماً أصغر وأبهت من العنوان */
+  .t-meta {
+    font-family: 'Changa', 'Noto Sans Arabic', sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.7;
+    color: rgb(var(--c-muted));
+  }
+  /* الرقم المهيمن في ورقة القيادة */
+  .t-display {
+    font-family: 'Qahwa', 'Noto Sans Arabic', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.75rem, 11vw, 3.75rem);
+    line-height: 0.9;
+  }
+  /* تسمية صغيرة فوق قيمة */
+  .kicker {
+    font-family: 'Changa', 'Noto Sans Arabic', sans-serif;
+    font-size: 0.625rem;
+    font-weight: 700;
+    color: rgb(var(--c-muted));
+  }
+  /* قيمة إحصائية لسه فاضية: جملة بدل الصفر */
+  .stat-empty {
+    font-family: 'Qahwa', 'Noto Sans Arabic', sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.55;
+    color: rgb(var(--c-ink) / 0.9);
+  }
+  /* لينك صغير جوه بلاطة إحصائية */
+  .tile-action {
+    @apply inline-flex items-center gap-1 text-[11.5px] font-bold text-ink;
+  }
+  .tile-action:hover { color: rgb(var(--c-cta)); text-decoration: underline; }
+
   .btn {
     @apply inline-flex select-none items-center justify-center gap-2 rounded-[3px] px-4 py-2.5 text-sm font-semibold transition;
     font-family: 'Noto Sans Arabic', sans-serif;
@@ -111,11 +188,32 @@ html.dark body::before { mix-blend-mode: screen; opacity: 0.035; }
   .btn:disabled { @apply cursor-not-allowed opacity-45; }
 
   .btn-primary {
-    @apply btn text-[rgb(var(--c-surface))];
+    @apply btn font-bold text-cta-ink;
+    background: rgb(var(--c-cta));
+    box-shadow: 2px 2px 0 0 rgb(var(--c-line));
+  }
+  .btn-primary:hover { background: rgb(var(--c-cta-hover)); }
+
+  /* الفعل الأساسي في الامتحان الحالي — أكبر وأثقل من أي زر تاني */
+  .btn-xl {
+    @apply px-6 py-3.5 text-[15px] font-bold;
+    box-shadow: 3px 3px 0 0 rgb(var(--c-line));
+  }
+  .btn-xl:active { transform: translateY(1px); }
+
+  .btn:focus-visible, a:focus-visible {
+    outline: 2px solid rgb(var(--c-cta));
+    outline-offset: 2px;
+  }
+
+  /* حبر ممتلئ: أزرار ثانوية مهمة (زي كروت الامتحانات) — الأحمر محجوز للفعل الأساسي */
+  .btn-ink {
+    @apply btn font-bold text-[rgb(var(--c-surface))];
     background: rgb(var(--c-ink));
     box-shadow: 2px 2px 0 0 rgb(var(--c-line));
   }
-  .btn-primary:hover { background: rgb(var(--c-ink) / 0.92); }
+  .btn-ink:hover { background: rgb(var(--c-ink) / 0.9); }
+  html.dark .btn-ink { color: rgb(var(--c-bg)); }
 
   .btn-ghost {
     @apply btn border border-line bg-surface/70 text-ink;
@@ -133,6 +231,9 @@ html.dark body::before { mix-blend-mode: screen; opacity: 0.035; }
   }
   .chip-active {
     @apply border-ink/40 bg-ink/8 text-ink;
+  }
+  .chip-cta {
+    @apply border-cta/45 bg-cta/10 font-bold text-cta;
   }
 
   .field {

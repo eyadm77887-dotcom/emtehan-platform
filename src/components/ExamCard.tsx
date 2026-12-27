@@ -30,9 +30,11 @@ export function ExamCard({
 
       <div className="p-5 pr-6">
         <div className="flex items-start justify-between gap-3">
-          <div className="shrink-0">
+          <div className="shrink-0 text-center">
             <div className="stamp text-[9px] tracking-wide text-muted">امتحان رقم</div>
-            <div className="num text-[30px] font-bold leading-none text-ink">{ar(exam.number)}</div>
+            <div className="num mx-auto mt-1 grid h-9 w-9 place-items-center rounded-[2px] border border-ink/30 bg-surface2 text-[18px] font-bold leading-none text-ink">
+              {ar(exam.number)}
+            </div>
           </div>
           <div className="min-w-0 text-left">
             <div className="stamp text-[9px] leading-4 text-muted">
@@ -76,7 +78,7 @@ export function ExamCard({
         </div>
 
         <div className="mt-3 flex items-center gap-2">
-          <Link to={'/exam/' + exam.id} className="btn-primary flex-1 !py-2 !text-[12px]">
+          <Link to={'/exam/' + exam.id} className="btn-ink flex-1 !py-2 !text-[12px]">
             {done ? <RotateCcw size={13} /> : <Play size={13} />}
             {done ? 'راجع الامتحان' : started ? 'كمّل' : 'ابدأ الامتحان'}
           </Link>

@@ -57,7 +57,7 @@ export default function Plan() {
     ['الأحد', 'الاتنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'][d.getDay()]
 
   return (
-    <div className="space-y-4 sm:space-y-5">
+    <div className="space-y-6">
       <PageHeader
         icon={<Target size={20} />}
         title="خطة المراجعة"

@@ -1,8 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { X, ChevronLeft, AlertCircle } from 'lucide-react'
+import { X, ChevronLeft, AlertCircle, ArrowLeft } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import { useEffect } from 'react'
-import { ar as arValue, frac } from '../utils/format'
+import { ar as arValue, frac, pct } from '../utils/format'
 import clsx from 'clsx'
 
 export function cn(...args: (string | false | null | undefined)[]) {
@@ -33,19 +34,69 @@ export function PageHeader({
   actions?: ReactNode
 }) {
   return (
-    <div className="mb-5 flex flex-wrap items-start justify-between gap-3 sm:mb-6">
+    <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
       <div className="flex items-start gap-3">
         {icon ? (
-          <span className="mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent/12 text-accent ring-1 ring-accent/25">
+          <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-[3px] border border-line bg-surface2 text-ink">
             {icon}
           </span>
         ) : null}
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight sm:text-2xl">{title}</h1>
-          {subtitle ? <p className="mt-1 text-sm leading-6 text-muted">{subtitle}</p> : null}
+          <h1 className="t-page">{title}</h1>
+          {subtitle ? <p className="mt-1.5 max-w-2xl text-[13px] leading-6 text-muted">{subtitle}</p> : null}
         </div>
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+    </div>
+  )
+}
+
+export function SectionTitle({
+  title,
+  hint,
+  action,
+}: {
+  title: string
+  hint?: string
+  action?: ReactNode
+}) {
+  return (
+    <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <h2 className="t-section">{title}</h2>
+        {hint ? <p className="t-meta mt-0.5">{hint}</p> : null}
+      </div>
+      {action ? <div className="flex items-center gap-2">{action}</div> : null}
+    </div>
+  )
+}
+
+/** شريط تقدم مضغوط بسطر تسمية — بديل الحلقة الكبيرة */
+export function ProgressLine({
+  label,
+  value,
+  caption,
+  tone = 'cta',
+  empty,
+}: {
+  label: string
+  value: number
+  caption?: ReactNode
+  tone?: 'cta' | 'accent' | 'good'
+  empty?: boolean
+}) {
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="kicker">{label}</span>
+        <span className={cn('num text-[12px] font-bold', tone === 'cta' ? 'text-cta' : 'text-ink')}>
+          {empty ? 'لسه ما بدأتش' : pct(value)}
+        </span>
+      </div>
+      <div className="mt-1.5">
+        <Bar value={empty ? 0 : value} tone={tone} height="h-1.5" />
+      </div>
+      {caption ? <div className="t-meta mt-1.5">{caption}</div> : null}
     </div>
   )
 }
@@ -56,12 +107,17 @@ export function StatTile({
   value,
   hint,
   tone = 'accent',
+  empty,
+  action,
 }: {
   icon: ReactNode
   label: string
   value: string
   hint?: string
   tone?: 'accent' | 'violet' | 'sky' | 'warn' | 'good'
+  /** البلاطة لسه من غير بيانات: القيمة بتتكتب جملة مفيدة مش صفر أو شرطة */
+  empty?: boolean
+  action?: { to: string; label: string }
 }) {
   const tones: Record<string, string> = {
     accent: 'text-ink',
@@ -71,16 +127,29 @@ export function StatTile({
     good: 'text-good',
   }
   return (
-    <div className="card relative overflow-hidden p-4 sm:p-5">
-
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-muted">{label}</span>
-        <span className={cn('grid h-9 w-9 place-items-center rounded-[2px] border border-line bg-surface2', tones[tone])}>
+    <div className="card relative flex h-full flex-col p-4 sm:p-5">
+      <div className="flex items-start justify-between gap-2">
+        <span className="kicker leading-5">{label}</span>
+        <span className={cn('grid h-8 w-8 shrink-0 place-items-center rounded-[2px] border border-line bg-surface2', tones[tone])}>
           {icon}
         </span>
       </div>
-      <div className="num mt-3 text-2xl font-extrabold tracking-tight sm:text-[26px]">{value}</div>
-      {hint ? <div className="mt-1 text-[11px] font-medium text-muted">{hint}</div> : null}
+      <div
+        className={cn(
+          'mt-2.5',
+          empty ? 'stat-empty' : 'num text-2xl font-extrabold tracking-tight sm:text-[27px]',
+        )}
+      >
+        {value}
+      </div>
+      {hint ? (
+        <div className="mt-1.5 text-[11.5px] font-medium leading-5 text-muted">{hint}</div>
+      ) : null}
+      {action ? (
+        <Link to={action.to} className="tile-action mt-2.5">
+          {action.label} <ArrowLeft size={12} />
+        </Link>
+      ) : null}
     </div>
   )
 }
@@ -100,7 +169,7 @@ export function Bar({
   height = 'h-2',
 }: {
   value: number
-  tone?: 'accent' | 'violet' | 'warn' | 'good' | 'bad' | 'sky'
+  tone?: 'accent' | 'violet' | 'warn' | 'good' | 'bad' | 'sky' | 'cta'
   className?: string
   height?: string
 }) {
@@ -111,6 +180,7 @@ export function Bar({
     good: 'from-good to-good',
     bad: 'from-bad to-bad',
     sky: 'from-ink/60 to-ink/60',
+    cta: 'from-cta to-cta',
   }
   return (
     <div className={cn('w-full overflow-hidden rounded-full bg-line/35', height, className)}>
@@ -252,7 +322,7 @@ export function EmptyState({
 }) {
   return (
     <div className="card grid place-items-center gap-3 px-6 py-14 text-center">
-      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-accent/10 text-accent ring-1 ring-accent/20">
+      <span className="grid h-12 w-12 place-items-center rounded-[3px] border border-line bg-surface2 text-ink">
         {icon}
       </span>
       <h3 className="text-base font-extrabold">{title}</h3>

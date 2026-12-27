@@ -33,20 +33,26 @@ export default function ResultsLog() {
         <StatTile
           icon={<Trophy size={17} />}
           label="متوسط الدرجات"
-          value={history.length ? pct(examAverage(state)) : '—'}
           tone="violet"
+          empty={history.length === 0}
+          value={history.length ? pct(examAverage(state)) : 'لسه مفيش محاولة'}
+          hint={history.length ? undefined : 'بعد أول تسليم'}
         />
         <StatTile
           icon={<Trophy size={17} />}
           label="أفضل نتيجة"
-          value={history.length ? pct(best) : '—'}
           tone="good"
+          empty={history.length === 0}
+          value={history.length ? pct(best) : 'بتظهر بعد أول امتحان'}
+          hint={history.length ? undefined : 'أعلى درجة توصلها'}
         />
         <StatTile
           icon={<Clock3 size={17} />}
           label="إجمالي وقت الامتحانات"
-          value={history.length ? formatDuration(totalTime) : '—'}
           tone="sky"
+          empty={history.length === 0}
+          value={history.length ? formatDuration(totalTime) : 'بيتحسب تلقائي'}
+          hint={history.length ? undefined : 'مع كل امتحان تسلّمه'}
         />
       </div>
 

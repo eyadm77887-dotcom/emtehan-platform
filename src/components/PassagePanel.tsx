@@ -169,7 +169,7 @@ export function PassagePanel({ passage }: { passage: Passage }) {
   return (
     <div className="card p-4 sm:p-5 lg:sticky lg:top-6">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <h2 className="text-sm font-extrabold">قطعة القراءة</h2>
+        <h2 className="t-section">قطعة القراءة</h2>
         <FontControls />
       </div>
       <PassageBody passage={passage} size={fontSize} />

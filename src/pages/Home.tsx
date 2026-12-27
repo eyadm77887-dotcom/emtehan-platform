@@ -7,6 +7,7 @@ import {
   Flame,
   ListChecks,
   Play,
+  Sparkles,
   Target,
   TrendingUp,
 } from 'lucide-react'
@@ -14,7 +15,7 @@ import { exams, META, TOTAL_QUESTIONS } from '../data/content'
 import { examProgressStats, overview } from '../analytics/stats'
 import { useAppState } from '../storage/store'
 import { ar, formatDate, frac, pct } from '../utils/format'
-import { Bar, Card, Ratio, Ring, StatTile } from '../components/ui'
+import { Bar, Card, ProgressLine, Ratio, SectionTitle, StatTile } from '../components/ui'
 import { ContactLink } from '../components/ContactLink'
 import { ExamCard } from '../components/ExamCard'
 
@@ -29,86 +30,138 @@ export default function Home() {
 
   const target = started[0]?.exam ?? exams[0]
   const targetStats = examProgressStats(target, state)
+  const minutes = Math.round(targetStats.total * 1.1)
+
+  const noneStarted = ov.answeredQuestions === 0
+  const noAnswers = ov.correctAnswers + ov.wrongAnswers === 0
+  const firstExam = '/exam/' + target.id
 
   return (
-    <div className="space-y-5 sm:space-y-6">
+    <div className="space-y-6 sm:space-y-7">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold text-muted">{formatDate(Date.now())}</p>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-[28px]">
-            أهلًا بك في إتقان
-          </h1>
-          <p className="mt-1 text-sm text-muted">
+          <p className="kicker">{formatDate(Date.now())}</p>
+          <h1 className="t-page mt-1">أهلًا بك في إتقان</h1>
+          <p className="t-meta mt-1.5">
             {META.grade} · {META.term} · {ar(TOTAL_QUESTIONS)} سؤال في {ar(exams.length)} امتحانات
           </p>
         </div>
-        <Link to="/plan" className="btn-soft !py-2 !text-[12px]">
+        <Link to="/plan" className="btn-ghost !py-2 !text-[12px]">
           <Target size={15} /> خطة النهارده
         </Link>
       </div>
 
-      {/* كمّل آخر امتحان */}
-      <div className="card relative overflow-hidden p-5 sm:p-6">
-          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-ink-line opacity-40" />
-        <div className="relative flex flex-wrap items-center justify-between gap-5">
-          <div className="min-w-0 flex-1">
-            <span className="chip chip-active mb-2">
-              <Play size={12} /> كمّل آخر امتحان
-            </span>
-            <h2 className="book-title text-[22px] font-bold leading-9 sm:text-[26px]">{target.title}</h2>
-            <p className="num mt-1 flex flex-wrap items-center gap-x-1.5 text-[12px] font-semibold text-muted">
-              <span>وقفت عند سؤال {ar(Math.min((state.progress[target.id]?.currentIndex ?? 0) + 1, targetStats.total))}</span>
-              <span>· خلّصت</span>
-              <Ratio a={targetStats.answered} b={targetStats.total} />
-              <span>سؤال</span>
-            </p>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <Link to={'/exam/' + target.id} className="btn-primary !py-2.5">
-                <Play size={15} /> {targetStats.answered > 0 ? 'كمّل من حيث وقفت' : 'ابدأ الامتحان'}
-              </Link>
-              <Link to={'/practice/' + target.id} className="btn-ghost !py-2.5">
-                <BookOpenCheck size={15} /> وضع المراجعة
-              </Link>
+      {/* الامتحان الحالي — الرقم والزرار هو نقطة التركيز */}
+      <section className="card-lead p-5 sm:p-7">
+        <div className="grid gap-5 lg:grid-cols-[1fr_20rem] lg:items-center lg:gap-8">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+              <span className="chip">
+                <Sparkles size={12} /> {targetStats.answered > 0 ? 'كمّل آخر امتحان' : 'ابدأ من هنا'}
+              </span>
+              <span className="t-meta">
+                {META.grade} · {META.term}
+              </span>
+            </div>
+
+            <div className="mt-3.5 flex items-start gap-3.5">
+              <div className="grid h-[58px] w-[58px] shrink-0 place-items-center rounded-[3px] bg-cta text-cta-ink shadow-[2px_2px_0_0_rgb(var(--c-line))] sm:h-16 sm:w-16">
+                <span className="num text-[28px] font-bold leading-none sm:text-[34px]">
+                  {ar(target.number)}
+                </span>
+              </div>
+              <div className="min-w-0">
+                <h2 className="book-title mt-0.5 text-[26px] font-bold leading-[1.25] sm:text-[31px]">
+                  {target.title}
+                </h2>
+                <p className="t-meta mt-1.5 flex flex-wrap items-center gap-x-1.5">
+                  <span>{ar(targetStats.total)} سؤال</span>
+                  <span>·</span>
+                  <span>≈ {ar(minutes)} دقيقة</span>
+                  {targetStats.answered > 0 ? (
+                    <>
+                      <span>·</span>
+                      <span>
+                        وقفت عند سؤال{' '}
+                        {ar(Math.min((state.progress[target.id]?.currentIndex ?? 0) + 1, targetStats.total))}
+                      </span>
+                    </>
+                  ) : null}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-4">
+              <ProgressLine
+                label="التقدم الكلي"
+                value={ov.completionPct}
+                empty={noneStarted}
+                caption={
+                  noneStarted ? (
+                    <span>
+                      أول امتحان بيحرّك الشريط —{' '}
+                      <Link to={firstExam} className="font-bold text-ink hover:text-cta hover:underline">
+                        ابدأ أول امتحان
+                      </Link>
+                    </span>
+                  ) : (
+                    <span>
+                      <span>خلّصت</span> <Ratio a={targetStats.answered} b={targetStats.total} /> <span>سؤال في الامتحان ده</span>
+                      <span> · </span>
+                      <Ratio a={ov.completedExams} b={ov.totalExams} /> <span>امتحان مكتمل</span>
+                    </span>
+                  )
+                }
+              />
             </div>
           </div>
-          <div className="flex items-center gap-4">
-            <Ring value={ov.completionPct} label={pct(ov.completionPct)} sub="التقدم الكلي" size={104} />
+
+          <div className="flex flex-col gap-2">
+            <Link to={firstExam} className="btn-primary btn-xl w-full">
+              <Play size={18} /> {targetStats.answered > 0 ? 'كمّل من حيث وقفت' : 'ابدأ الامتحان'}
+            </Link>
+            <Link to={'/practice/' + target.id} className="btn-ghost w-full !py-3">
+              <BookOpenCheck size={15} /> وضع المراجعة
+            </Link>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* الإحصائيات */}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatTile
-          icon={<TrendingUp size={17} />}
+          icon={<TrendingUp size={16} />}
           label="نسبة التقدم"
-          value={pct(ov.completionPct)}
-          hint={ar(ov.answeredQuestions) + ' سؤال من ' + ar(ov.totalQuestions)}
+          empty={noneStarted}
+          value={noneStarted ? 'لسه ما بدأتش' : pct(ov.completionPct)}
+          hint={noneStarted ? 'أول امتحان يفتح لك الأرقام' : ar(ov.answeredQuestions) + ' سؤال من ' + ar(ov.totalQuestions)}
+          action={noneStarted ? { to: firstExam, label: 'ابدأ أول امتحان' } : { to: '/progress', label: 'شوف تقدمك' }}
         />
         <StatTile
-          icon={<CheckCircle2 size={17} />}
+          icon={<CheckCircle2 size={16} />}
           label="امتحانات مكتملة"
-          value={frac(ov.completedExams, ov.totalExams)}
-          hint={ov.completedExams > 0 ? 'عاش يا بطل' : 'ابدأ أول امتحان'}
           tone="good"
+          empty={ov.completedExams === 0}
+          value={ov.completedExams === 0 ? 'مفيش امتحان خلص' : frac(ov.completedExams, ov.totalExams)}
+          hint={ov.completedExams > 0 ? 'عاش يا بطل' : 'صحّح امتحان واحد ويظهر هنا'}
+          action={ov.completedExams === 0 ? { to: firstExam, label: 'ابدأ أول امتحان' } : undefined}
         />
         <StatTile
-          icon={<ListChecks size={17} />}
+          icon={<ListChecks size={16} />}
           label="أسئلة تمت الإجابة"
-          value={ar(ov.answeredQuestions)}
-          hint={'الباقي ' + ar(ov.totalQuestions - ov.answeredQuestions)}
           tone="sky"
+          empty={noneStarted}
+          value={noneStarted ? 'مستني أول إجابة' : ar(ov.answeredQuestions)}
+          hint={noneStarted ? 'من ' + ar(ov.totalQuestions) + ' سؤال في المنهج' : 'الباقي ' + ar(ov.totalQuestions - ov.answeredQuestions)}
+          action={noneStarted ? { to: '/random', label: 'جرّب سؤال عشوائي' } : undefined}
         />
         <StatTile
-          icon={<BarChart3 size={17} />}
+          icon={<BarChart3 size={16} />}
           label="دقة الإجابات"
-          value={ov.correctAnswers + ov.wrongAnswers > 0 ? pct(ov.accuracy) : '—'}
-          hint={
-            ov.correctAnswers + ov.wrongAnswers > 0
-              ? ar(ov.correctAnswers) + ' صح · ' + ar(ov.wrongAnswers) + ' غلط'
-              : 'لسه مفيش إجابات'
-          }
-          tone="violet"
+          empty={noAnswers}
+          value={noAnswers ? 'بتظهر بعد أول إجابة' : pct(ov.accuracy)}
+          hint={noAnswers ? 'بتتحسب من إجاباتك المصحّحة' : ar(ov.correctAnswers) + ' صح · ' + ar(ov.wrongAnswers) + ' غلط'}
+          action={noAnswers ? { to: '/random', label: 'جرّب ٥ أسئلة' } : undefined}
         />
       </div>
 
@@ -116,56 +169,61 @@ export default function Home() {
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
         <Card className="flex items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-bold text-muted">
-              <Flame size={14} className="text-warn" /> Study streak
+            <div className="flex items-center gap-2">
+              <Flame size={14} className="text-warn" />
+              <span className="kicker">سلسلة المراجعة</span>
             </div>
-            <div className="num mt-2 text-3xl font-extrabold">
+            <div className="num mt-2 text-[28px] font-extrabold leading-none">
               {ar(ov.streak)} <span className="text-sm font-bold text-muted">يوم متتالي</span>
             </div>
-            <p className="mt-1 text-[11px] text-muted">
+            <p className="t-meta mt-2">
               {ov.streak > 0
                 ? 'كمّل النهارده كمان علشان السلسلة تكبر'
                 : 'ابدأ سلسلة جديدة — أي سؤال النهارده يفتحها'}
             </p>
           </div>
-          <div className="grid h-16 w-16 place-items-center rounded-2xl bg-warn/12 text-warn ring-1 ring-warn/25">
-            <Flame size={30} />
+          <div className="grid h-14 w-14 shrink-0 place-items-center rounded-[3px] border border-warn/30 bg-warn/10 text-warn">
+            <Flame size={26} />
           </div>
         </Card>
 
         <Card>
-          <div className="flex items-center justify-between text-[11px] font-bold">
-            <span className="flex items-center gap-1.5 text-muted">
-              <Target size={14} className="text-accent" /> الهدف اليومي
-            </span>
-            <span className="num text-accent">
-              {frac(ov.todayAnswered, ov.goal)} سؤال
-            </span>
-          </div>
-          <div className="mt-3">
-            <Bar value={ov.goalPct} height="h-2.5" />
-          </div>
-          <div className="mt-2 flex items-center justify-between text-[11px] font-semibold text-muted">
-            <span>
-              {ov.goalPct >= 100
-                ? 'خلصت هدف النهارده'
-                : 'فاضل ' + ar(Math.max(0, ov.goal - ov.todayAnswered)) + ' سؤال'}
-            </span>
-            <Link to="/plan" className="text-accent">
-              عدّل الخطة
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <span className="kicker flex items-center gap-1.5">
+                <Target size={13} className="text-cta" /> الهدف اليومي
+              </span>
+              <div className="num mt-2 text-[28px] font-extrabold leading-none">
+                {ov.goalPct >= 100 ? ar(ov.todayAnswered) : frac(ov.todayAnswered, ov.goal)}{' '}
+                <span className="text-sm font-bold text-muted">سؤال النهارده</span>
+              </div>
+            </div>
+            <Link to="/plan" className="tile-action mt-0.5">
+              عدّل الخطة <ArrowLeft size={12} />
             </Link>
           </div>
+          <div className="mt-3">
+            <Bar value={ov.goalPct} height="h-2" />
+          </div>
+          <p className="t-meta mt-2">
+            {ov.goalPct >= 100
+              ? 'خلصت هدف النهارده (' + ar(ov.goal) + ' سؤال) — أي سؤال زيادة بيحسب لك'
+              : 'فاضل ' + ar(Math.max(0, ov.goal - ov.todayAnswered)) + ' سؤال على الهدف'}
+          </p>
         </Card>
       </div>
 
       {/* كروت الامتحانات */}
       <div>
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-base font-extrabold">الامتحانات</h2>
-          <Link to="/exams" className="flex items-center gap-1 text-[11px] font-bold text-muted hover:text-accent">
-            كل الامتحانات <ArrowLeft size={13} />
-          </Link>
-        </div>
+        <SectionTitle
+          title="الامتحانات"
+          hint={'خمسة امتحانات · ' + ar(TOTAL_QUESTIONS) + ' سؤال'}
+          action={
+            <Link to="/exams" className="flex items-center gap-1 text-[11.5px] font-bold text-cta hover:underline">
+              كل الامتحانات <ArrowLeft size={13} />
+            </Link>
+          }
+        />
         <div className="grid gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
           {exams.map((exam) => {
             const s = examProgressStats(exam, state)

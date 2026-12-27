@@ -22,7 +22,7 @@ export default function Progress() {
   const branches = branchStats(state)
 
   return (
-    <div className="space-y-4 sm:space-y-5">
+    <div className="space-y-6">
       <PageHeader
         icon={<TrendingUp size={20} />}
         title="متابعة التقدم"
@@ -39,16 +39,28 @@ export default function Progress() {
         <StatTile
           icon={<BarChart3 size={17} />}
           label="دقة الإجابات"
-          value={ov.correctAnswers + ov.wrongAnswers > 0 ? pct(ov.accuracy) : '—'}
-          hint={ar(ov.correctAnswers) + ' صح · ' + ar(ov.wrongAnswers) + ' غلط'}
           tone="good"
+          empty={ov.correctAnswers + ov.wrongAnswers === 0}
+          value={ov.correctAnswers + ov.wrongAnswers > 0 ? pct(ov.accuracy) : 'بتظهر بعد أول إجابة'}
+          hint={
+            ov.correctAnswers + ov.wrongAnswers > 0
+              ? ar(ov.correctAnswers) + ' صح · ' + ar(ov.wrongAnswers) + ' غلط'
+              : 'لسه مفيش إجابات مصحّحة'
+          }
+          action={
+            ov.correctAnswers + ov.wrongAnswers === 0
+              ? { to: '/exams', label: 'ابدأ امتحان' }
+              : undefined
+          }
         />
         <StatTile
           icon={<Target size={17} />}
           label="متوسط الامتحانات"
-          value={state.history.length ? pct(examAverage(state)) : '—'}
-          hint={ar(state.history.length) + ' محاولة'}
           tone="violet"
+          empty={state.history.length === 0}
+          value={state.history.length ? pct(examAverage(state)) : 'لسه مفيش نتائج'}
+          hint={state.history.length ? ar(state.history.length) + ' محاولة' : 'بعد أول امتحان تسلّمه'}
+          action={state.history.length === 0 ? { to: '/exams', label: 'ابدأ امتحان' } : undefined}
         />
         <StatTile
           icon={<Flame size={17} />}
@@ -62,7 +74,7 @@ export default function Progress() {
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
         <Card>
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-extrabold">تطور الدرجات</h3>
+            <h3 className="t-section">تطور الدرجات</h3>
             <span className="num text-[10px] font-bold text-muted">{ar(series.length)} محاولة</span>
           </div>
           <LineChart points={series.map((s) => ({ label: s.label, pct: s.pct }))} />
@@ -70,7 +82,7 @@ export default function Progress() {
 
         <Card>
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-extrabold">نشاط آخر ١٤ يوم</h3>
+            <h3 className="t-section">نشاط آخر ١٤ يوم</h3>
             <span className="num flex items-center gap-1 text-[10px] font-bold text-muted">
               <Clock3 size={11} /> أسئلة/يوم
             </span>

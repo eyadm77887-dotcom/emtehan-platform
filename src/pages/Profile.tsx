@@ -34,7 +34,7 @@ export default function Profile() {
   const initial = trimmed ? [...trimmed][0] : ''
 
   return (
-    <div className="space-y-4 sm:space-y-5">
+    <div className="space-y-6">
       <PageHeader
         icon={<UserRound size={20} />}
         title="ملفي"
@@ -99,8 +99,13 @@ export default function Profile() {
         <StatTile
           icon={<BarChart3 size={17} />}
           label="دقة الإجابات"
-          value={ov.correctAnswers + ov.wrongAnswers > 0 ? pct(ov.accuracy) : '—'}
-          hint={ar(ov.correctAnswers) + ' صح · ' + ar(ov.wrongAnswers) + ' غلط'}
+          value={ov.correctAnswers + ov.wrongAnswers > 0 ? pct(ov.accuracy) : 'بتظهر بعد أول إجابة'}
+          empty={ov.correctAnswers + ov.wrongAnswers === 0}
+          hint={
+            ov.correctAnswers + ov.wrongAnswers > 0
+              ? ar(ov.correctAnswers) + ' صح · ' + ar(ov.wrongAnswers) + ' غلط'
+              : 'لسه مفيش إجابات مصحّحة'
+          }
           tone="good"
         />
         <StatTile

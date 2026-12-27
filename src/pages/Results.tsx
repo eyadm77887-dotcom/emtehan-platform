@@ -100,7 +100,7 @@ export default function Results() {
   const filtered = questions.filter((q) => (filter === 'all' ? true : statusOf(result, q) === filter))
 
   return (
-    <div className="space-y-4 sm:space-y-5">
+    <div className="space-y-6">
       <PageHeader
         icon={<Target size={20} />}
         title={'نتيجة ' + exam.title}

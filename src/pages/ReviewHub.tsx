@@ -21,7 +21,7 @@ export default function ReviewHub() {
 
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
         <Card>
-          <h2 className="mb-1 text-sm font-extrabold">اختار امتحان للمراجعة</h2>
+          <h2 className="t-section mb-1">اختار امتحان للمراجعة</h2>
           <p className="mb-3 text-[11px] text-muted">القطعة بتفضل ظاهرة مع أسئلتها، والإجابة بتتصحح فورًا.</p>
           <div className="space-y-2">
             {exams.map((exam) => {

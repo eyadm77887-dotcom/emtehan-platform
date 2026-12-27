@@ -14,6 +14,8 @@ export default {
         muted: 'rgb(var(--c-muted) / <alpha-value>)',
         accent: 'rgb(var(--c-accent) / <alpha-value>)',
         accent2: 'rgb(var(--c-accent2) / <alpha-value>)',
+        cta: 'rgb(var(--c-cta) / <alpha-value>)',
+        'cta-ink': 'rgb(var(--c-cta-ink) / <alpha-value>)',
         violet: 'rgb(var(--c-violet) / <alpha-value>)',
         good: 'rgb(var(--c-good) / <alpha-value>)',
         bad: 'rgb(var(--c-bad) / <alpha-value>)',
