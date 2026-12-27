@@ -1,0 +1,41 @@
+import { ClipboardList, Info } from 'lucide-react'
+import { exams, META, TOTAL_QUESTIONS } from '../data/content'
+import { examProgressStats } from '../analytics/stats'
+import { useAppState } from '../storage/store'
+import { ar } from '../utils/format'
+import { ExamCard } from '../components/ExamCard'
+import { Notice, PageHeader } from '../components/ui'
+
+export default function Exams() {
+  const state = useAppState()
+  return (
+    <div>
+      <PageHeader
+        icon={<ClipboardList size={20} />}
+        title="الامتحانات"
+        subtitle={ar(exams.length) + ' امتحانات من كتاب الامتحان ' + META.year + ' — ' + ar(TOTAL_QUESTIONS) + ' سؤال بمفاتيحها'}
+      />
+      <div className="grid gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {exams.map((exam) => {
+          const s = examProgressStats(exam, state)
+          return (
+            <ExamCard
+              key={exam.id}
+              exam={exam}
+              answered={s.answered}
+              total={s.total}
+              completionPct={s.completionPct}
+              lastResult={s.lastResult}
+            />
+          )
+        })}
+      </div>
+      <div className="mt-4">
+        <Notice icon={<Info size={15} />}>
+          كل امتحان فيه أقسام (قراءة، نصوص، قصة، أدب، بلاغة، نحو، تعبير) والقطعة بتفضل ظاهرة مع
+          أسئلتها. المقالي مش بيتصحح آليًا — بتشوف الإجابة النموذجية بعد التسليم.
+        </Notice>
+      </div>
+    </div>
+  )
+}
