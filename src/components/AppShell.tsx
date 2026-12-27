@@ -12,7 +12,7 @@ import { cn } from './ui'
 export function AppShell({ children }: { children: React.ReactNode }) {
   const state = useAppState()
   const loc = useLocation()
-  const immersive = /^\/(exam|drill)\//.test(loc.pathname)
+  const immersive = /^\/(exam|drill|practice)\//.test(loc.pathname)
 
   useEffect(() => {
     const root = document.documentElement
@@ -27,7 +27,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen">
       {/* الشريط الجانبي — سطح المكتب */}
-      <aside className="fixed inset-y-0 right-0 z-30 hidden w-[17rem] flex-col border-l border-line/40 bg-surface/40 backdrop-blur-xl lg:flex">
+      <aside className="fixed inset-y-0 right-0 z-30 hidden w-[17rem] flex-col border-l border-line bg-surface lg:flex">
         <div className="px-5 pb-4 pt-6">
           <a href="#/" className="block">
             <Wordmark />
@@ -95,7 +95,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* الشريط العلوي — الموبايل */}
       {!immersive ? (
-        <header className="fixed inset-x-0 top-0 z-30 border-b border-line/40 bg-bg/80 backdrop-blur-xl lg:hidden">
+        <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-surface lg:hidden">
           <div className="flex h-14 items-center justify-between px-4">
             <a href="#/">
               <Wordmark compact />
@@ -121,7 +121,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* التنقل السفلي — الموبايل */}
       {!immersive ? (
-        <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line/40 bg-bg/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
+        <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
           <div className="grid grid-cols-5">
             {primaryNav.map((item) => (
               <NavLink

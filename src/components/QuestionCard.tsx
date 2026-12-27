@@ -36,7 +36,7 @@ export function QuestionCard({
   return (
     <div className="card p-4 sm:p-6" data-question-id={q.id} data-question-kind={q.kind}>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <span className="num rounded-xl bg-accent/15 px-2.5 py-1 text-[11px] font-extrabold text-accent ring-1 ring-accent/25">
+        <span className="num rounded-full border border-ink/40 px-2.5 py-1 text-[11px] font-bold text-ink">
           سؤال {q.number}
         </span>
         <span className="chip">{q.branch}</span>
@@ -106,22 +106,22 @@ export function QuestionCard({
                 }}
                 disabled={locked}
                 className={cn(
-                  'group flex items-start gap-3 rounded-2xl border p-3 text-right text-sm leading-7 transition',
-                  state === 'idle' && 'border-line/50 bg-surface2/40 hover:border-accent/50 hover:bg-accent/8',
-                  state === 'selected' && 'border-accent/70 bg-accent/12 ring-1 ring-accent/30',
-                  state === 'correct' && 'border-good/60 bg-good/12',
-                  state === 'wrong' && 'border-bad/60 bg-bad/12',
-                  state === 'dim' && 'border-line/30 bg-surface2/20 opacity-60',
+                  'group flex items-start gap-3 rounded-[3px] border p-3 text-right text-sm leading-7 transition',
+                  state === 'idle' && 'border-line bg-surface hover:border-ink/40',
+                  state === 'selected' && 'border-ink bg-ink/6 ring-1 ring-ink/25',
+                  state === 'correct' && 'border-good bg-good/8',
+                  state === 'wrong' && 'border-bad bg-bad/8',
+                  state === 'dim' && 'border-line/60 bg-surface2/50 opacity-65',
                 )}
               >
                 <span
                   className={cn(
-                    'num mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border text-[12px] font-extrabold',
-                    state === 'idle' && 'border-line/60 text-muted',
-                    state === 'selected' && 'border-accent/60 bg-accent/20 text-accent',
-                    state === 'correct' && 'border-good/60 bg-good/20 text-good',
-                    state === 'wrong' && 'border-bad/60 bg-bad/20 text-bad',
-                    state === 'dim' && 'border-line/40 text-muted',
+                    'num mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[12px] font-bold',
+                    state === 'idle' && 'border-line text-muted',
+                    state === 'selected' && 'border-ink bg-ink text-[rgb(var(--c-surface))]',
+                    state === 'correct' && 'border-good bg-good/15 text-good',
+                    state === 'wrong' && 'border-bad bg-bad/15 text-bad',
+                    state === 'dim' && 'border-line/60 text-muted',
                   )}
                 >
                   {opt.key}
@@ -154,8 +154,8 @@ export function QuestionCard({
       {revealed ? (
         <div
           className={cn(
-            'mt-4 rounded-2xl border p-3.5',
-            status === 'correct' ? 'border-good/40 bg-good/10' : 'border-bad/40 bg-bad/10',
+            'mt-4 rounded-[3px] border p-3.5',
+            status === 'correct' ? 'border-good/50 bg-good/6' : 'border-bad/50 bg-bad/6',
           )}
         >
           <div

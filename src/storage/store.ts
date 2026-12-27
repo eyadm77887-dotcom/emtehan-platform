@@ -5,7 +5,7 @@ const STORAGE_KEY = 'emtehan.v1'
 
 const initialState: AppState = {
   version: 0,
-  theme: 'dark',
+  theme: 'light',
   goal: 20,
   fontSize: 16,
   progress: {},

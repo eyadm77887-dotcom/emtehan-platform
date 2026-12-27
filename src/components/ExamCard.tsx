@@ -1,8 +1,7 @@
-import { ArrowLeft, CheckCircle2, Clock3, Play, RotateCcw } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, Paperclip, Play, RotateCcw } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { Exam, ExamResult } from '../types'
 import { ar } from '../utils/format'
-import { Bar, Ratio } from './ui'
 
 export function ExamCard({
   exam,
@@ -19,63 +18,73 @@ export function ExamCard({
 }) {
   const started = answered > 0
   const done = !!lastResult
+  const minutes = Math.round(total * 1.1)
+
   return (
-    <div className="card group relative overflow-hidden p-5 transition hover:border-accent/40">
-      <div className="pointer-events-none absolute -left-10 -top-12 h-28 w-28 rounded-full bg-gradient-to-br from-accent/25 to-violet/10 blur-2xl" />
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="num grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-accent/25 to-accent2/10 text-lg font-extrabold text-accent ring-1 ring-accent/25">
-            {ar(exam.number)}
-          </span>
-          <div>
-            <h3 className="text-[15px] font-extrabold">{exam.title}</h3>
-            <p className="num mt-0.5 text-[11px] font-semibold text-muted">
-              {ar(total)} سؤال · صفحة {ar(exam.pageStart)}–{ar(exam.pageEnd)}
-            </p>
+    <article className="card group relative p-0 transition duration-300 hover:-translate-y-1">
+      <span className="absolute inset-y-0 right-0 w-[7px] border-l border-line bg-surface2" />
+      <Paperclip
+        size={17}
+        className="absolute -top-2 left-4 rotate-[18deg] text-muted/70 transition group-hover:-translate-y-0.5"
+      />
+
+      <div className="p-5 pr-6">
+        <div className="flex items-start justify-between gap-3">
+          <div className="shrink-0">
+            <div className="stamp text-[9px] tracking-wide text-muted">امتحان رقم</div>
+            <div className="num text-[30px] font-bold leading-none text-ink">{ar(exam.number)}</div>
+          </div>
+          <div className="min-w-0 text-left">
+            <div className="stamp text-[9px] leading-4 text-muted">
+              اللغة العربية · الصف الأول الثانوي
+            </div>
+            <h3 className="book-title mt-1 text-[19px] font-bold leading-7">{exam.title}</h3>
+            <div className="text-[10px] text-muted">الفصل الدراسي الأول · ٢٠٢٧</div>
           </div>
         </div>
-        {done ? (
-          <span className="chip border-good/40 bg-good/10 text-good">
-            <CheckCircle2 size={12} /> مكتمل
-          </span>
-        ) : started ? (
-          <span className="chip border-warn/40 bg-warn/10 text-warn">
-            <Clock3 size={12} /> جاري
-          </span>
-        ) : null}
-      </div>
 
-      <div className="mt-4">
-        <div className="mb-1.5 flex items-center justify-between text-[11px] font-bold">
-          <span className="text-muted">نسبة الإكمال</span>
-          <span className="num text-accent">{ar(Math.round(completionPct))}٪</span>
+        <div className="mt-3 grid grid-cols-3 divide-x divide-line border-y border-line py-2 text-center">
+          <div>
+            <div className="num text-[14px] font-bold">{ar(total)}</div>
+            <div className="text-[9px] text-muted">سؤال</div>
+          </div>
+          <div>
+            <div className="num text-[14px] font-bold">≈ {ar(minutes)}</div>
+            <div className="text-[9px] text-muted">دقيقة مقترحة</div>
+          </div>
+          <div>
+            <div className="num text-[14px] font-bold">
+              {ar(answered)}/{ar(total)}
+            </div>
+            <div className="text-[9px] text-muted">تمت الإجابة</div>
+          </div>
         </div>
-        <Bar value={completionPct} />
-        <div className="mt-2 flex items-center justify-between text-[11px] font-semibold text-muted">
-          <span className="num flex items-center gap-1">
-            <Ratio a={answered} b={total} /> سؤال
+
+        <div className="mt-2.5 flex items-center justify-between text-[10px] font-semibold text-muted">
+          <span className="num">
+            {done && lastResult
+              ? 'آخر نتيجة: ' + ar(lastResult.correct) + ' من ' + ar(lastResult.mcqTotal)
+              : started
+                ? 'جاري — ' + ar(Math.round(completionPct)) + '٪'
+                : 'لسه ما اتبدأش'}
           </span>
-          {lastResult ? (
-            <span className="num">
-              آخر نتيجة: <span className="font-extrabold text-ink">{ar(lastResult.correct)}</span>
-              {' / '}
-              {ar(lastResult.mcqTotal)}
+          {done ? (
+            <span className="stamp flex items-center gap-1 text-[9px] text-good">
+              <CheckCircle2 size={11} /> مصحّح
             </span>
-          ) : (
-            <span>لسه ما اتعملش</span>
-          )}
+          ) : null}
+        </div>
+
+        <div className="mt-3 flex items-center gap-2">
+          <Link to={'/exam/' + exam.id} className="btn-primary flex-1 !py-2 !text-[12px]">
+            {done ? <RotateCcw size={13} /> : <Play size={13} />}
+            {done ? 'راجع الامتحان' : started ? 'كمّل' : 'ابدأ الامتحان'}
+          </Link>
+          <Link to={'/practice/' + exam.id} className="btn-ghost !py-2 !text-[12px]">
+            مراجعة <ArrowLeft size={13} />
+          </Link>
         </div>
       </div>
-
-      <div className="mt-4 flex items-center gap-2">
-        <Link to={'/exam/' + exam.id} className="btn-primary flex-1 !py-2.5 !text-[12px]">
-          {done ? <RotateCcw size={14} /> : <Play size={14} />}
-          {done ? 'راجع الامتحان' : started ? 'كمّل' : 'ابدأ'}
-        </Link>
-        <Link to={'/practice/' + exam.id} className="btn-ghost !py-2.5 !text-[12px]">
-          مراجعة <ArrowLeft size={14} />
-        </Link>
-      </div>
-    </div>
+    </article>
   )
 }

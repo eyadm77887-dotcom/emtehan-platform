@@ -15,7 +15,7 @@ export function formatDuration(totalSeconds: number): string {
   const sec = s % 60
   const mm = String(m).padStart(2, '0')
   const ss = String(sec).padStart(2, '0')
-  return ar(h > 0 ? h + ':' + mm + ':' + ss : mm + ':' + ss)
+  return h > 0 ? h + ':' + mm + ':' + ss : mm + ':' + ss
 }
 
 const AR_MONTHS = [

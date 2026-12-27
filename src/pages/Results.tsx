@@ -118,7 +118,9 @@ export default function Results() {
       />
 
       <Card className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -left-16 -top-24 h-64 w-64 rounded-full bg-gradient-to-br from-accent/25 to-violet/10 blur-3xl" />
+        <span className="stamp absolute left-4 top-4 rotate-[-9deg] rounded-full border-2 border-accent2/70 px-3 py-1.5 text-[10px] font-bold text-accent2">
+          ورقة مصحّحة
+        </span>
         <div className="relative flex flex-wrap items-center gap-6">
           <Ring
             value={(result.correct / Math.max(1, result.mcqTotal)) * 100}

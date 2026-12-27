@@ -64,23 +64,18 @@ export function StatTile({
   tone?: 'accent' | 'violet' | 'sky' | 'warn' | 'good'
 }) {
   const tones: Record<string, string> = {
-    accent: 'from-accent/22 to-accent2/8 text-accent',
-    violet: 'from-violet/22 to-violet/5 text-violet',
-    sky: 'from-accent2/22 to-accent/5 text-accent2',
-    warn: 'from-warn/22 to-warn/5 text-warn',
-    good: 'from-good/22 to-good/5 text-good',
+    accent: 'text-ink',
+    violet: 'text-ink',
+    sky: 'text-ink',
+    warn: 'text-warn',
+    good: 'text-good',
   }
   return (
     <div className="card relative overflow-hidden p-4 sm:p-5">
-      <div
-        className={cn(
-          'pointer-events-none absolute -left-8 -top-10 h-24 w-24 rounded-full bg-gradient-to-br blur-2xl',
-          tones[tone],
-        )}
-      />
+
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-semibold text-muted">{label}</span>
-        <span className={cn('grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br', tones[tone])}>
+        <span className={cn('grid h-9 w-9 place-items-center rounded-[2px] border border-line bg-surface2', tones[tone])}>
           {icon}
         </span>
       </div>
@@ -110,12 +105,12 @@ export function Bar({
   height?: string
 }) {
   const tones: Record<string, string> = {
-    accent: 'from-accent to-accent2',
-    violet: 'from-violet to-accent2',
-    warn: 'from-warn to-warn/60',
-    good: 'from-good to-accent',
-    bad: 'from-bad to-bad/60',
-    sky: 'from-accent2 to-violet',
+    accent: 'from-ink to-ink',
+    violet: 'from-ink/70 to-ink/70',
+    warn: 'from-warn to-warn',
+    good: 'from-good to-good',
+    bad: 'from-bad to-bad',
+    sky: 'from-ink/60 to-ink/60',
   }
   return (
     <div className={cn('w-full overflow-hidden rounded-full bg-line/35', height, className)}>
@@ -148,11 +143,11 @@ export function Ring({
       <svg width={size} height={size} className="-rotate-90">
         <defs>
           <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#2dd4bf" />
-            <stop offset="100%" stopColor="#38bdf8" />
+            <stop offset="0%" stopColor="#243B64" />
+            <stop offset="100%" stopColor="#B64036" />
           </linearGradient>
         </defs>
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="#2c3f5e" strokeOpacity="0.45" strokeWidth={stroke} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="#D8CDBB" strokeOpacity="0.9" strokeWidth={stroke} fill="none" />
         <circle
           cx={size / 2}
           cy={size / 2}

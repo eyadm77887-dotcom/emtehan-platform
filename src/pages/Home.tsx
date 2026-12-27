@@ -48,8 +48,6 @@ export default function Home() {
 
       {/* كمّل آخر امتحان */}
       <div className="card relative overflow-hidden p-5 sm:p-6">
-        <div className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-gradient-to-br from-accent/25 via-accent2/10 to-transparent blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -right-10 h-56 w-56 rounded-full bg-violet/15 blur-3xl" />
         <div className="relative flex flex-wrap items-center justify-between gap-5">
           <div className="min-w-0 flex-1">
             <span className="chip chip-active mb-2">
@@ -183,8 +181,10 @@ export default function Home() {
         </div>
       </div>
 
-      <p className="pb-1 text-center text-[11px] font-semibold text-muted">
-        إياد محمد — صاحب المنصة
+      <p className="pb-1 text-center">
+        <span className="sign text-[15px] text-ink">إياد محمد</span>
+        <span className="mx-1 text-[11px] text-muted">—</span>
+        <span className="stamp text-[11px] text-muted">صاحب المنصة</span>
       </p>
       <p className="pb-2 text-center text-[10px] leading-5 text-muted">
         المحتوى منقول حرفيًا من كتاب الامتحان {META.year} — {ar(META.source_pages)} صفحة. الأخطاء

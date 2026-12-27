@@ -118,9 +118,9 @@ export function SessionView({
             <div className="truncate text-[13px] font-extrabold">{heading}</div>
             <div className="flex items-center gap-2 text-[10px] font-semibold text-muted">
               <span className="num">
-                {ar(index + 1)} / {ar(questions.length)}
+                صفحة {ar(index + 1)} من {ar(questions.length)}
               </span>
-              {subheading ? <span className="truncate">· {subheading}</span> : null}
+              {subheading ? <span className="hidden truncate sm:inline">· {subheading}</span> : null}
             </div>
           </div>
           {elapsedSec !== undefined ? (
@@ -145,9 +145,9 @@ export function SessionView({
           ) : null}
         </div>
         <div className="mt-2 flex items-center gap-2">
-          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line/35">
+          <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-line/70">
             <div
-              className="h-full rounded-full bg-gradient-to-l from-accent to-accent2 transition-all duration-500"
+              className="h-full rounded-full bg-ink transition-all duration-500"
               style={{ width: pct + '%' }}
             />
           </div>
