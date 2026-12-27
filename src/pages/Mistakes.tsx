@@ -36,7 +36,7 @@ export default function Mistakes() {
       />
 
       <div className="mb-4">
-        <TipStrip who="tip-boy" />
+        <TipStrip who="tip-boy-check" />
       </div>
 
       {list.length === 0 ? (

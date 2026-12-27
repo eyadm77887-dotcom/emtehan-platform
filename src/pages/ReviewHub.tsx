@@ -27,7 +27,7 @@ export default function ReviewHub() {
       </div>
 
       <div className="mb-4">
-        <TipStrip who="tip-boy" />
+        <TipStrip who="tip-boy-check" />
       </div>
 
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">

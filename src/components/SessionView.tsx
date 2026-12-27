@@ -22,6 +22,8 @@ import { QuestionCard } from './QuestionCard'
 import { QuestionNav } from './QuestionNav'
 import { FontControls, PassageBody } from './PassagePanel'
 import { Sticker } from './Sticker'
+import { Mascot } from './Mascot'
+import { isAnswered } from '../scoring/score'
 
 interface Props {
   heading: string
@@ -215,7 +217,11 @@ export function SessionView({
 
           {!passage ? (
             <div className="mt-3 flex justify-start">
-              <Sticker name="paperQuestions" className="h-16 w-auto opacity-95 sm:h-20" />
+              {q && !isAnswered(q, answer) ? (
+                <Mascot name="mascot-girl-think" className="h-16 w-auto opacity-95 sm:h-20" />
+              ) : (
+                <Sticker name="paperQuestions" className="h-16 w-auto opacity-95 sm:h-20" />
+              )}
             </div>
           ) : null}
 

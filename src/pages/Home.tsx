@@ -181,7 +181,7 @@ export default function Home() {
         />
       </div>
 
-      <TipStrip who="tip-girl" />
+      <TipStrip who="tip-girl-check" />
 
       {/* ستريك + هدف */}
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
