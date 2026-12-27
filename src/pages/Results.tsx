@@ -15,7 +15,7 @@ import {
 import { getExam, getPassage, questionsOfExam } from '../data/content'
 import { latestResult, previousResults } from '../analytics/stats'
 import { useAppState } from '../storage/store'
-import { ar, formatDateTime, formatDuration } from '../utils/format'
+import { ar, formatDateTime, formatDuration, frac, pct } from '../utils/format'
 import { Card, EmptyState, PageHeader, Ring, cn } from '../components/ui'
 import { BranchBars } from '../components/charts'
 import { PassageBody } from '../components/PassagePanel'
@@ -126,13 +126,13 @@ export default function Results() {
             value={(result.correct / Math.max(1, result.mcqTotal)) * 100}
             size={132}
             stroke={11}
-            label={ar(result.correct) + ' / ' + ar(result.mcqTotal)}
+            label={frac(result.correct, result.mcqTotal)}
             sub="الدرجة"
           />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-baseline gap-2">
               <h2 className="num text-2xl font-extrabold">
-                {ar(Math.round((result.correct / Math.max(1, result.mcqTotal)) * 100))}٪
+                {pct((result.correct / Math.max(1, result.mcqTotal)) * 100)}
               </h2>
               <span className="text-sm font-semibold text-muted">من أسئلة الاختيار من متعدد</span>
               {delta !== null ? (
@@ -143,7 +143,7 @@ export default function Results() {
                   )}
                 >
                   {delta >= 0 ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
-                  {ar(Math.abs(Math.round(delta)))}٪ مقارنة بالمحاولة السابقة
+                  {pct(Math.abs(delta))} مقارنة بالمحاولة السابقة
                 </span>
               ) : null}
             </div>
@@ -162,7 +162,7 @@ export default function Results() {
               </div>
               <div className="rounded-2xl border border-accent/30 bg-accent/10 p-2.5 text-center">
                 <div data-stat="accuracy" className="num text-lg font-extrabold text-accent">
-                  {ar(Math.round((result.correct / Math.max(1, result.correct + result.wrong)) * 100))}٪
+                  {pct((result.correct / Math.max(1, result.correct + result.wrong)) * 100)}
                 </div>
                 <div className="text-[10px] font-bold text-muted">الدقة</div>
               </div>
@@ -201,7 +201,7 @@ export default function Results() {
                       <TrendingUp size={14} /> أقوى فرع
                     </span>
                     <span className="num text-xs font-extrabold">
-                      {strongest.branch} · {ar(Math.round(strongest.accuracy))}٪
+                      {strongest.branch} · {pct(strongest.accuracy)}
                     </span>
                   </div>
                 ) : null}
@@ -211,7 +211,7 @@ export default function Results() {
                       <TrendingDown size={14} /> أضعف فرع
                     </span>
                     <span className="num text-xs font-extrabold">
-                      {weakest.branch} · {ar(Math.round(weakest.accuracy))}٪
+                      {weakest.branch} · {pct(weakest.accuracy)}
                     </span>
                   </div>
                 ) : null}
@@ -229,12 +229,12 @@ export default function Results() {
                   <div key={h.id} className="flex items-center justify-between text-[11px]">
                     <span className="text-muted">{formatDateTime(h.submittedAt)}</span>
                     <span className="num font-bold">
-                      {ar(h.correct)} / {ar(h.mcqTotal)}
+                      {frac(h.correct, h.mcqTotal)}
                     </span>
                   </div>
                 ))}
                 <div className="mt-2 rounded-xl border border-accent/25 bg-accent/8 p-2 text-center text-[11px] font-bold text-accent">
-                  المحاولة الحالية: {ar(result.correct)} / {ar(result.mcqTotal)}
+                  المحاولة الحالية: {frac(result.correct, result.mcqTotal)}
                 </div>
               </div>
             )}

@@ -4,7 +4,7 @@ import { Flame, Target } from 'lucide-react'
 import { primaryNav, sidebarGroups } from '../nav'
 import { setGoal, useAppState } from '../storage/store'
 import { overview } from '../analytics/stats'
-import { ar } from '../utils/format'
+import { ar, frac } from '../utils/format'
 import { ThemeToggle } from './ThemeToggle'
 import { Wordmark } from './Logo'
 import { cn } from './ui'
@@ -69,7 +69,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Target size={13} /> الهدف اليومي
               </span>
               <span className="num text-accent">
-                {ar(ov.todayAnswered)} / {ar(ov.goal)}
+                {frac(ov.todayAnswered, ov.goal)}
               </span>
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-line/40">

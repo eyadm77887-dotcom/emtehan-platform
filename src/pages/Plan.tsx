@@ -9,7 +9,7 @@ import {
   unresolvedMistakeQuestions,
 } from '../analytics/stats'
 import { setGoal, useAppState } from '../storage/store'
-import { ar } from '../utils/format'
+import { ar, frac, pct } from '../utils/format'
 import { Bar, Card, PageHeader, cn } from '../components/ui'
 import type { Question } from '../types'
 
@@ -131,7 +131,7 @@ export default function Plan() {
             <div className="flex-1">
               <div className="text-[13px] font-extrabold">كمّل {nextExam.exam.title}</div>
               <div className="num text-[11px] text-muted">
-                {ar(Math.round(nextExam.stats.completionPct))}٪ مكتمل
+                {pct(nextExam.stats.completionPct)} مكتمل
               </div>
             </div>
             <ArrowLeft size={15} className="mt-1 text-muted" />
@@ -168,7 +168,7 @@ export default function Plan() {
                     {i === 0 ? 'النهارده' : dayName(day.date)}
                   </span>
                   <span className="num text-[10px] font-bold text-muted">
-                    {ar(day.date.getDate())}/{ar(day.date.getMonth() + 1)}
+                    {frac(day.date.getDate(), day.date.getMonth() + 1)}
                   </span>
                 </div>
                 <div className="num mb-1.5 text-[10px] font-bold text-accent">{ar(day.total)} سؤال</div>

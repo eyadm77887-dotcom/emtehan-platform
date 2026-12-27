@@ -13,7 +13,7 @@ import {
 import { exams, META, TOTAL_QUESTIONS } from '../data/content'
 import { examProgressStats, overview } from '../analytics/stats'
 import { useAppState } from '../storage/store'
-import { ar, formatDate } from '../utils/format'
+import { ar, formatDate, frac, pct } from '../utils/format'
 import { Bar, Card, Ratio, Ring, StatTile } from '../components/ui'
 import { ExamCard } from '../components/ExamCard'
 
@@ -71,7 +71,7 @@ export default function Home() {
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <Ring value={ov.completionPct} label={ar(Math.round(ov.completionPct)) + '٪'} sub="التقدم الكلي" size={104} />
+            <Ring value={ov.completionPct} label={pct(ov.completionPct)} sub="التقدم الكلي" size={104} />
           </div>
         </div>
       </div>
@@ -81,13 +81,13 @@ export default function Home() {
         <StatTile
           icon={<TrendingUp size={17} />}
           label="نسبة التقدم"
-          value={ar(Math.round(ov.completionPct)) + '٪'}
+          value={pct(ov.completionPct)}
           hint={ar(ov.answeredQuestions) + ' سؤال من ' + ar(ov.totalQuestions)}
         />
         <StatTile
           icon={<CheckCircle2 size={17} />}
           label="امتحانات مكتملة"
-          value={ar(ov.completedExams) + ' / ' + ar(ov.totalExams)}
+          value={frac(ov.completedExams, ov.totalExams)}
           hint={ov.completedExams > 0 ? 'عاش يا بطل' : 'ابدأ أول امتحان'}
           tone="good"
         />
@@ -101,7 +101,7 @@ export default function Home() {
         <StatTile
           icon={<BarChart3 size={17} />}
           label="دقة الإجابات"
-          value={ov.correctAnswers + ov.wrongAnswers > 0 ? ar(Math.round(ov.accuracy)) + '٪' : '—'}
+          value={ov.correctAnswers + ov.wrongAnswers > 0 ? pct(ov.accuracy) : '—'}
           hint={
             ov.correctAnswers + ov.wrongAnswers > 0
               ? ar(ov.correctAnswers) + ' صح · ' + ar(ov.wrongAnswers) + ' غلط'
@@ -138,7 +138,7 @@ export default function Home() {
               <Target size={14} className="text-accent" /> الهدف اليومي
             </span>
             <span className="num text-accent">
-              {ar(ov.todayAnswered)} / {ar(ov.goal)} سؤال
+              {frac(ov.todayAnswered, ov.goal)} سؤال
             </span>
           </div>
           <div className="mt-3">

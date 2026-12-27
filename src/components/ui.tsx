@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { X, ChevronLeft, AlertCircle } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useEffect } from 'react'
-import { ar as arValue } from '../utils/format'
+import { ar as arValue, frac } from '../utils/format'
 import clsx from 'clsx'
 
 export function cn(...args: (string | false | null | undefined)[]) {
@@ -88,7 +88,7 @@ export function StatTile({
 export function Ratio({ a, b, className }: { a: number | string; b: number | string; className?: string }) {
   return (
     <span dir="ltr" className={cn('num inline-block tabular-nums', className)}>
-      {typeof a === 'number' ? arValue(a) : a} / {typeof b === 'number' ? arValue(b) : b}
+      {frac(typeof a === 'number' ? arValue(a) : a, typeof b === 'number' ? arValue(b) : b)}
     </span>
   )
 }

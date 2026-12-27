@@ -4,8 +4,29 @@ export function ar(value: number | string): string {
   return String(value).replace(/\d/g, (d) => AR_DIGITS[Number(d)])
 }
 
+// عزل ثنائي الاتجاه: أي تعبير رقمي مركّب (كسر، نسبة، وقت) بيتقفل بين LRI..PDI
+// عشان ترتيب الأرقام ما يتقلبش في سياق عربي RTL.
+const LRI = '\u2066'
+const PDI = '\u2069'
+
+export function isolate(text: string): string {
+  return LRI + text + PDI
+}
+
+// علامة LRM قبل وبعد الشرطة المائلة: من غيرها القاعدة N1 في خوارزمية الاتجاه
+// بتعتبر الشرطة بين رقمين عربيين حرفًا يمينيًا، فالرقم الأول بيتحطّ على اليمين.
+const LRM = '\u200E'
+
+export function frac(a: number | string, b: number | string, sep = ' / '): string {
+  return isolate(ar(a) + LRM + sep + LRM + ar(b))
+}
+
+export function pct(value: number): string {
+  return isolate(ar(Math.round(value)) + '٪')
+}
+
 export function arPct(value: number): string {
-  return ar(Math.round(value)) + '٪'
+  return pct(value)
 }
 
 export function formatDuration(totalSeconds: number): string {
@@ -15,7 +36,7 @@ export function formatDuration(totalSeconds: number): string {
   const sec = s % 60
   const mm = String(m).padStart(2, '0')
   const ss = String(sec).padStart(2, '0')
-  return h > 0 ? h + ':' + mm + ':' + ss : mm + ':' + ss
+  return isolate(h > 0 ? h + ':' + mm + ':' + ss : mm + ':' + ss)
 }
 
 const AR_MONTHS = [
@@ -42,7 +63,7 @@ export function formatDateTime(ts: number): string {
   const d = new Date(ts)
   const hh = String(d.getHours()).padStart(2, '0')
   const mm = String(d.getMinutes()).padStart(2, '0')
-  return formatDate(ts) + ' — ' + ar(hh + ':' + mm)
+  return formatDate(ts) + ' — ' + isolate(ar(hh + ':' + mm))
 }
 
 export function formatDayKey(key: string): string {

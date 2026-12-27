@@ -1,7 +1,7 @@
 import { ArrowLeft, CheckCircle2, Paperclip, Play, RotateCcw } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { Exam, ExamResult } from '../types'
-import { ar } from '../utils/format'
+import { ar, frac, pct } from '../utils/format'
 
 export function ExamCard({
   exam,
@@ -54,7 +54,7 @@ export function ExamCard({
           </div>
           <div>
             <div className="num text-[14px] font-bold">
-              {ar(answered)}/{ar(total)}
+              {frac(answered, total)}
             </div>
             <div className="text-[9px] text-muted">تمت الإجابة</div>
           </div>
@@ -65,7 +65,7 @@ export function ExamCard({
             {done && lastResult
               ? 'آخر نتيجة: ' + ar(lastResult.correct) + ' من ' + ar(lastResult.mcqTotal)
               : started
-                ? 'جاري — ' + ar(Math.round(completionPct)) + '٪'
+                ? 'جاري — ' + pct(completionPct)
                 : 'لسه ما اتبدأش'}
           </span>
           {done ? (

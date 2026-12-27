@@ -10,7 +10,7 @@ import {
   scoreSeries,
 } from '../analytics/stats'
 import { useAppState } from '../storage/store'
-import { ar } from '../utils/format'
+import { ar, frac, pct } from '../utils/format'
 import { Bar, Card, PageHeader, StatTile } from '../components/ui'
 import { BranchBars, DailyBars, LineChart } from '../components/charts'
 
@@ -39,14 +39,14 @@ export default function Progress() {
         <StatTile
           icon={<BarChart3 size={17} />}
           label="دقة الإجابات"
-          value={ov.correctAnswers + ov.wrongAnswers > 0 ? ar(Math.round(ov.accuracy)) + '٪' : '—'}
+          value={ov.correctAnswers + ov.wrongAnswers > 0 ? pct(ov.accuracy) : '—'}
           hint={ar(ov.correctAnswers) + ' صح · ' + ar(ov.wrongAnswers) + ' غلط'}
           tone="good"
         />
         <StatTile
           icon={<Target size={17} />}
           label="متوسط الامتحانات"
-          value={state.history.length ? ar(Math.round(examAverage(state))) + '٪' : '—'}
+          value={state.history.length ? pct(examAverage(state)) : '—'}
           hint={ar(state.history.length) + ' محاولة'}
           tone="violet"
         />
@@ -95,7 +95,7 @@ export default function Progress() {
                   <div className="mb-1 flex items-center justify-between text-[11px] font-bold">
                     <span>{exam.title}</span>
                     <span className="num text-muted">
-                      {ar(s.answered)} / {ar(s.total)} · {ar(Math.round(s.completionPct))}٪
+                      {frac(s.answered, s.total)} · {pct(s.completionPct)}
                     </span>
                   </div>
                   <Bar value={s.completionPct} tone={s.completionPct === 100 ? 'good' : 'accent'} />

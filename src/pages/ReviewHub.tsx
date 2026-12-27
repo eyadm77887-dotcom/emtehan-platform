@@ -3,7 +3,7 @@ import { Bookmark, FileWarning, LayoutGrid, Repeat, Sparkles } from 'lucide-reac
 import { exams } from '../data/content'
 import { favoriteQuestions, unresolvedMistakeQuestions } from '../analytics/stats'
 import { useAppState } from '../storage/store'
-import { ar } from '../utils/format'
+import { ar, frac } from '../utils/format'
 import { Card, PageHeader } from '../components/ui'
 
 export default function ReviewHub() {
@@ -40,7 +40,7 @@ export default function ReviewHub() {
                     <span className="text-[13px] font-bold">{exam.title}</span>
                   </span>
                   <span className="num text-[10px] font-bold text-muted">
-                    {ar(done)} / {ar(exam.questionIds.length)} سؤال
+                    {frac(done, exam.questionIds.length)} سؤال
                   </span>
                 </Link>
               )

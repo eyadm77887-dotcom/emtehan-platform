@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft, BarChart3, Clock3, Trophy } from 'lucide-react'
 import { useAppState } from '../storage/store'
 import { examAverage } from '../analytics/stats'
-import { ar, formatDateTime, formatDuration } from '../utils/format'
+import { ar, formatDateTime, formatDuration, frac, pct } from '../utils/format'
 import { Bar, Card, EmptyState, PageHeader, StatTile } from '../components/ui'
 import { getExam } from '../data/content'
 
@@ -33,13 +33,13 @@ export default function ResultsLog() {
         <StatTile
           icon={<Trophy size={17} />}
           label="متوسط الدرجات"
-          value={history.length ? ar(Math.round(examAverage(state))) + '٪' : '—'}
+          value={history.length ? pct(examAverage(state)) : '—'}
           tone="violet"
         />
         <StatTile
           icon={<Trophy size={17} />}
           label="أفضل نتيجة"
-          value={history.length ? ar(Math.round(best)) + '٪' : '—'}
+          value={history.length ? pct(best) : '—'}
           tone="good"
         />
         <StatTile
@@ -64,7 +64,7 @@ export default function ResultsLog() {
       ) : (
         <div className="space-y-2.5">
           {history.map((h) => {
-            const pct = h.mcqTotal ? (h.correct / h.mcqTotal) * 100 : 0
+            const ratio = h.mcqTotal ? (h.correct / h.mcqTotal) * 100 : 0
             const exam = getExam(h.examId)
             return (
               <Link
@@ -79,11 +79,11 @@ export default function ResultsLog() {
                 <div className="min-w-[8rem] flex-1">
                   <div className="mb-1 flex items-center justify-between text-[10px] font-bold text-muted">
                     <span className="num">
-                      {ar(h.correct)} / {ar(h.mcqTotal)}
+                      {frac(h.correct, h.mcqTotal)}
                     </span>
-                    <span className="num">{ar(Math.round(pct))}٪</span>
+                    <span className="num">{pct(ratio)}</span>
                   </div>
-                  <Bar value={pct} tone={pct >= 70 ? 'good' : pct >= 40 ? 'accent' : 'bad'} />
+                  <Bar value={ratio} tone={ratio >= 70 ? 'good' : ratio >= 40 ? 'accent' : 'bad'} />
                 </div>
                 <div className="num flex items-center gap-3 text-[10px] font-bold text-muted">
                   <span className="text-good">{ar(h.correct)} صح</span>

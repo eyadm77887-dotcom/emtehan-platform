@@ -1,4 +1,4 @@
-import { ar, formatDayKey } from '../utils/format'
+import { ar, formatDayKey, frac, pct } from '../utils/format'
 import { Bar } from './ui'
 
 export function LineChart({
@@ -95,9 +95,9 @@ export function BranchBars({
           <div className="mb-1.5 flex items-center justify-between text-xs">
             <span className="font-bold">{b.branch}</span>
             <span className="num font-semibold text-muted">
-              {showCounts ? ar(b.correct) + ' / ' + ar(b.correct + b.wrong) : ''}{' '}
+              {showCounts ? frac(b.correct, b.correct + b.wrong) : ''}{' '}
               {b.correct + b.wrong > 0 ? (
-                <span className="text-accent">({ar(Math.round(b.accuracy)) + '٪'})</span>
+                <span className="text-accent">({pct(b.accuracy)})</span>
               ) : (
                 <span className="text-muted">—</span>
               )}

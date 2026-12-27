@@ -16,7 +16,7 @@ import {
 import type { AnswerState, Question } from '../types'
 import { getPassage } from '../data/content'
 import { toggleFavorite, useAppState } from '../storage/store'
-import { ar, formatDuration } from '../utils/format'
+import { ar, formatDuration, frac } from '../utils/format'
 import { cn, Modal } from './ui'
 import { QuestionCard } from './QuestionCard'
 import { QuestionNav } from './QuestionNav'
@@ -152,7 +152,7 @@ export function SessionView({
             />
           </div>
           <span className="num text-[10px] font-bold text-muted">
-            {ar(answeredCount)} / {ar(questions.length)} تمت الإجابة
+            {frac(answeredCount, questions.length)} تمت الإجابة
           </span>
           {flaggedCount > 0 ? (
             <span className="num flex items-center gap-1 text-[10px] font-bold text-warn">
