@@ -7,6 +7,7 @@ import { ar, frac } from '../utils/format'
 import { Card, PageHeader } from '../components/ui'
 import { DoodleBook } from '../components/doodles'
 import { Sticker } from '../components/Sticker'
+import { TipStrip } from '../components/Mascot'
 
 export default function ReviewHub() {
   const state = useAppState()
@@ -23,6 +24,10 @@ export default function ReviewHub() {
       />
       <div className="mb-4 flex justify-start">
         <Sticker name="refresh" className="h-16 w-auto sm:h-20" />
+      </div>
+
+      <div className="mb-4">
+        <TipStrip who="tip-boy" />
       </div>
 
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">

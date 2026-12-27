@@ -18,7 +18,7 @@ import { ar, formatDate, frac, pct } from '../utils/format'
 import { Bar, Card, ProgressLine, Ratio, SectionTitle, StatTile } from '../components/ui'
 import { ContactLink } from '../components/ContactLink'
 import { DoodleStack } from '../components/doodles'
-import { MascotHello } from '../components/Mascot'
+import { MascotHello, TipStrip } from '../components/Mascot'
 import { ExamCard } from '../components/ExamCard'
 import { Sticker } from '../components/Sticker'
 
@@ -180,6 +180,8 @@ export default function Home() {
           action={noAnswers ? { to: '/random', label: 'جرّب ٥ أسئلة' } : undefined}
         />
       </div>
+
+      <TipStrip who="tip-girl" />
 
       {/* ستريك + هدف */}
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">

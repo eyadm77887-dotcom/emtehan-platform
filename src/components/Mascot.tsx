@@ -4,10 +4,14 @@
  */
 import mascotGirl from '../assets/stickers/mascot-girl.webp'
 import mascotBoy from '../assets/stickers/mascot-boy.webp'
+import tipGirl from '../assets/stickers/tip-girl.webp'
+import tipBoy from '../assets/stickers/tip-boy.webp'
 
 export const MASCOTS = {
   girl: mascotGirl,
   boy: mascotBoy,
+  'tip-girl': tipGirl,
+  'tip-boy': tipBoy,
 }
 
 export type MascotName = keyof typeof MASCOTS
@@ -52,6 +56,32 @@ export function MascotResult({ pct }: { pct: number }) {
     <div className="flex items-center gap-3">
       <Mascot name="boy" className="h-20 sm:h-24" />
       <p className="t-body text-ink/85">{high ? LINES.high[0] : mid ? LINES.mid[0] : LINES.low[0]}</p>
+    </div>
+  )
+}
+
+/** نصائح إياد — بتتغيّر كل يوم، واحدة كل مرة، بالنص الحرفي */
+export const TIPS = [
+  'اللي غلطته وشافها أحسن من اللي صحّ وما راجعهوش.',
+  'متذاكرش لحد ما تحس إنك خلصت، ذاكر لحد ما تفهم.',
+  'سؤال صعب مش هيفضل صعب لو قعدت معاه خمس دقايق.',
+  'المراجعة مش إعادة قراءة، المراجعة إنك تسأل نفسك.',
+  'خد بريك عشر دقايق، دماغك بتحفظ وانت مش قاعد.',
+  'الورقة اللي فيها ٧٦٪ فيها ٢٤ سؤال انت عارفهم. ابدأ منهم.',
+  'اكتب اللي فهمته بإيدك، لو قدرت تشرحه يبقى فهمته.',
+  'مفيش درجة بتتغير بعد التسليم، بس الدرجة الجاية لسه في إيدك.',
+]
+
+export function tipOfTheDay(seed = Date.now()) {
+  return TIPS[Math.floor(seed / 86400000) % TIPS.length]
+}
+
+/** سطر نصيحة + الشخصية بتاعته — الرسمة جنب النص، مش فوقه */
+export function TipStrip({ who, seed }: { who: MascotName; seed?: number }) {
+  return (
+    <div className="card flex items-center gap-3 !p-3.5 sm:!p-4">
+      <Mascot name={who} className="h-16 sm:h-20" />
+      <p className="text-[12.5px] leading-6 text-ink/85">{tipOfTheDay(seed)}</p>
     </div>
   )
 }

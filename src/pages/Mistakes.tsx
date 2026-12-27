@@ -6,6 +6,7 @@ import { ar } from '../utils/format'
 import { Card, EmptyState, PageHeader } from '../components/ui'
 import type { Question } from '../types'
 import { DoodleBook, DoodleHandPencil } from '../components/doodles'
+import { TipStrip } from '../components/Mascot'
 
 export default function Mistakes() {
   const state = useAppState()
@@ -33,6 +34,10 @@ export default function Mistakes() {
           ) : null
         }
       />
+
+      <div className="mb-4">
+        <TipStrip who="tip-boy" />
+      </div>
 
       {list.length === 0 ? (
         <EmptyState
