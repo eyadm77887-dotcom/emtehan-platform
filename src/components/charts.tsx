@@ -32,18 +32,18 @@ export function LineChart({
       <svg viewBox={'0 0 ' + w + ' ' + h} className="w-full" preserveAspectRatio="none" style={{ height }}>
         <defs>
           <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2dd4bf" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#2dd4bf" stopOpacity="0" />
+            <stop offset="0%" stopColor="rgb(var(--c-ink))" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="rgb(var(--c-ink))" stopOpacity="0" />
           </linearGradient>
         </defs>
         {[0, 25, 50, 75, 100].map((g) => {
           const y = h - pad - (g / max) * (h - pad * 2)
-          return <line key={g} x1={pad} x2={w - pad} y1={y} y2={y} stroke="#2c3f5e" strokeOpacity="0.35" strokeDasharray="3 5" />
+          return <line key={g} x1={pad} x2={w - pad} y1={y} y2={y} stroke="rgb(var(--c-line))" strokeOpacity="0.9" strokeDasharray="3 5" />
         })}
         <path d={area} fill="url(#areaGrad)" />
-        <path d={path} fill="none" stroke="#2dd4bf" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+        <path d={path} fill="none" stroke="rgb(var(--c-ink))" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
         {coords.map((c, i) => (
-          <circle key={i} cx={c.x} cy={c.y} r="3.5" fill="#38bdf8" stroke="#0b1326" strokeWidth="1.5" />
+          <circle key={i} cx={c.x} cy={c.y} r="3.5" fill="rgb(var(--c-cta))" stroke="rgb(var(--c-surface))" strokeWidth="1.5" />
         ))}
       </svg>
       <div className="mt-1 flex justify-between text-[10px] font-semibold text-muted">

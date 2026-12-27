@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Clock3,
   FileText,
+  Printer,
   RotateCcw,
   Target,
   TrendingDown,
@@ -17,7 +18,7 @@ import { latestResult, previousResults } from '../analytics/stats'
 import { useAppState } from '../storage/store'
 import { ar, formatDateTime, formatDuration, frac, pct } from '../utils/format'
 import { Card, EmptyState, PageHeader, Ring, cn } from '../components/ui'
-import { BranchBars } from '../components/charts'
+import { BranchBars, LineChart } from '../components/charts'
 import { PassageBody } from '../components/PassagePanel'
 import type { ExamResult, Question } from '../types'
 import { DoodleCheck } from '../components/doodles'
@@ -96,6 +97,14 @@ export default function Results() {
     ? (result.correct / Math.max(1, result.mcqTotal) - prevLatest.correct / Math.max(1, prevLatest.mcqTotal)) * 100
     : null
 
+  const attempts = [...prev, result].sort((a, b) => a.submittedAt - b.submittedAt)
+  const attemptPoints = attempts.map((h, i) => ({
+    label: 'م' + ar(i + 1),
+    pct: (h.correct / Math.max(1, h.mcqTotal)) * 100,
+  }))
+  const dist = { correct: result.correct, wrong: result.wrong, blank: result.blank }
+  const distTotal = Math.max(1, dist.correct + dist.wrong + dist.blank)
+
   const counts = {
     all: questions.length,
     correct: result.correct,
@@ -108,6 +117,16 @@ export default function Results() {
 
   return (
     <div className="space-y-6">
+      <div className="mb-3 hidden print:block">
+        <div className="flex items-baseline justify-between border-b-2 border-ink pb-2">
+          <h1 className="book-title text-lg font-bold">تقرير نتيجة — {exam.title}</h1>
+          <span className="num text-[11px]">{formatDateTime(result.submittedAt)}</span>
+        </div>
+        <p className="num mt-2 text-[12px]">
+          الدرجة {frac(result.correct, result.mcqTotal)} · صح {ar(result.correct)} · غلط {ar(result.wrong)} · متروك {ar(result.blank)} · الوقت {formatDuration(result.elapsedSec)}
+        </p>
+      </div>
+
       <PageHeader
         mark={<DoodleCheck />}
         icon={<Target size={20} />}
@@ -121,6 +140,9 @@ export default function Results() {
             <Link to={'/exam/' + exam.id} className="btn-ghost !py-2 !text-[12px]">
               الامتحان
             </Link>
+            <button onClick={() => window.print()} className="btn-ghost no-print !py-2 !text-[12px]">
+              <Printer size={14} /> تقرير PDF
+            </button>
           </>
         }
       />
@@ -244,6 +266,35 @@ export default function Results() {
           </Card>
 
           <Card>
+            <h3 className="mb-2 t-section">توزيع الإجابات</h3>
+            <div className="flex h-3 w-full overflow-hidden rounded-full border border-line/60">
+              <span style={{ width: (dist.correct / distTotal) * 100 + '%', background: 'rgb(var(--c-good))' }} />
+              <span style={{ width: (dist.wrong / distTotal) * 100 + '%', background: 'rgb(var(--c-bad))' }} />
+              <span style={{ width: (dist.blank / distTotal) * 100 + '%', background: 'rgb(var(--c-line))' }} />
+            </div>
+            <div className="mt-2 space-y-1 text-[11px] font-semibold">
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-sm" style={{ background: 'rgb(var(--c-good))' }} /> صح
+                </span>
+                <span className="num">{frac(dist.correct, distTotal)}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-sm" style={{ background: 'rgb(var(--c-bad))' }} /> غلط
+                </span>
+                <span className="num">{frac(dist.wrong, distTotal)}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-sm" style={{ background: 'rgb(var(--c-line))' }} /> متروك
+                </span>
+                <span className="num">{frac(dist.blank, distTotal)}</span>
+              </div>
+            </div>
+          </Card>
+
+          <Card>
             <h3 className="mb-3 t-section">مقارنة بالمحاولات السابقة</h3>
             {prev.length === 0 ? (
               <p className="text-xs text-muted">دي أول محاولة ليك في الامتحان ده.</p>
@@ -265,6 +316,23 @@ export default function Results() {
           </Card>
         </div>
       </div>
+
+      <Card>
+        <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h3 className="t-section">تطور مستواك في الامتحان ده</h3>
+            <p className="t-meta mt-0.5">
+              {attempts.length > 1
+                ? ar(attempts.length) + ' محاولات — النسبة في كل محاولة'
+                : 'أول محاولة — المحاولة الجاية هتترسم هنا للمقارنة'}
+            </p>
+          </div>
+          <span className="num text-[11px] font-bold text-muted">
+            أفضل {pct(Math.max(...attempts.map((h) => (h.correct / Math.max(1, h.mcqTotal)) * 100)))}
+          </span>
+        </div>
+        <LineChart points={attemptPoints} height={150} />
+      </Card>
 
       <Card>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
