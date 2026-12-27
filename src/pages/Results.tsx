@@ -22,6 +22,7 @@ import { PassageBody } from '../components/PassagePanel'
 import type { ExamResult, Question } from '../types'
 import { DoodleCheck } from '../components/doodles'
 import { MascotResult } from '../components/Mascot'
+import { ExplanationPanel } from '../components/Explanation'
 import { Sticker } from '../components/Sticker'
 
 type Filter = 'all' | 'wrong' | 'correct' | 'blank' | 'written'
@@ -336,26 +337,11 @@ export default function Results() {
                 <p className="content-text text-[14px] font-bold leading-8">{q.text}</p>
 
                 {q.kind === 'mcq' ? (
-                  <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
-                    <div className="rounded-xl border border-line/40 bg-surface/40 px-2.5 py-1.5 text-[12px]">
-                      <span className="text-[10px] font-bold text-muted">إجابتك: </span>
-                      {answer?.choice ? (
-                        <span className="content-text font-bold">
-                          <span className="num">{answer.choice}</span> —{' '}
-                          {q.options.find((o) => o.key === answer.choice)?.text}
-                        </span>
-                      ) : (
-                        <span className="text-muted">متروكة</span>
-                      )}
-                    </div>
-                    <div className="rounded-xl border border-accent/30 bg-accent/8 px-2.5 py-1.5 text-[12px]">
-                      <span className="text-[10px] font-bold text-accent">الإجابة الرسمية: </span>
-                      <span className="content-text font-bold">
-                        <span className="num">{q.answerKey}</span> —{' '}
-                        {q.options.find((o) => o.key === q.answerKey)?.text}
-                      </span>
-                    </div>
-                  </div>
+                  <ExplanationPanel
+                    question={q}
+                    answer={{ choice: answer?.choice, text: answer?.text }}
+                    className="mt-2"
+                  />
                 ) : (
                   <div className="mt-2 space-y-1.5">
                     <div className="rounded-xl border border-line/40 bg-surface/40 px-2.5 py-1.5 text-[12px] leading-6">
