@@ -183,6 +183,9 @@ export default function Home() {
         </div>
       </div>
 
+      <p className="pb-1 text-center text-[11px] font-semibold text-muted">
+        إياد محمد — صاحب المنصة
+      </p>
       <p className="pb-2 text-center text-[10px] leading-5 text-muted">
         المحتوى منقول حرفيًا من كتاب الامتحان {META.year} — {ar(META.source_pages)} صفحة. الأخطاء
         المطبعية في الكتاب متسجلة في «ملاحظات على الكتاب» ومش متعدّلة.

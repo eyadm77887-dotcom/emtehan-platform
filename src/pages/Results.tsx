@@ -308,14 +308,14 @@ export default function Results() {
                   </span>
                 </div>
 
-                <p className="text-[13px] font-bold leading-7">{q.text}</p>
+                <p className="content-text text-[14px] font-bold leading-8">{q.text}</p>
 
                 {q.kind === 'mcq' ? (
                   <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
                     <div className="rounded-xl border border-line/40 bg-surface/40 px-2.5 py-1.5 text-[12px]">
                       <span className="text-[10px] font-bold text-muted">إجابتك: </span>
                       {answer?.choice ? (
-                        <span className="font-bold">
+                        <span className="content-text font-bold">
                           <span className="num">{answer.choice}</span> —{' '}
                           {q.options.find((o) => o.key === answer.choice)?.text}
                         </span>
@@ -325,7 +325,7 @@ export default function Results() {
                     </div>
                     <div className="rounded-xl border border-accent/30 bg-accent/8 px-2.5 py-1.5 text-[12px]">
                       <span className="text-[10px] font-bold text-accent">الإجابة الرسمية: </span>
-                      <span className="font-bold">
+                      <span className="content-text font-bold">
                         <span className="num">{q.answerKey}</span> —{' '}
                         {q.options.find((o) => o.key === q.answerKey)?.text}
                       </span>
@@ -335,12 +335,16 @@ export default function Results() {
                   <div className="mt-2 space-y-1.5">
                     <div className="rounded-xl border border-line/40 bg-surface/40 px-2.5 py-1.5 text-[12px] leading-6">
                       <span className="text-[10px] font-bold text-muted">إجابتك: </span>
-                      {answer?.text?.trim() ? answer.text : <span className="text-muted">متروكة</span>}
+                      {answer?.text?.trim() ? (
+                        <span className="content-text">{answer.text}</span>
+                      ) : (
+                        <span className="text-muted">متروكة</span>
+                      )}
                     </div>
                     <div className="rounded-xl border border-accent/30 bg-accent/8 px-2.5 py-1.5 text-[12px] leading-6">
                       <span className="text-[10px] font-bold text-accent">الإجابة النموذجية: </span>
                       {q.hasModelAnswer ? (
-                        q.answerKey
+                        <span className="content-text">{q.answerKey}</span>
                       ) : (
                         <span className="text-muted">الكتاب مبيذكرش إجابة نموذجية لهذا السؤال</span>
                       )}

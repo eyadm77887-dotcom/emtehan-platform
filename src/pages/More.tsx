@@ -137,6 +137,9 @@ export default function More() {
               <br />
               {ar(exams.length)} امتحانات · {ar(TOTAL_QUESTIONS)} سؤال (١٤٥ اختيار من متعدد + ٥٥ مقالي)
             </p>
+            <p className="mt-2 border-t border-line/40 pt-2 text-[11px] font-semibold text-muted">
+              صاحب المنصة: إياد محمد
+            </p>
           </Card>
         </div>
       </div>

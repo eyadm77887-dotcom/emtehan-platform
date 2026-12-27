@@ -74,7 +74,7 @@ export default function SearchPage() {
                       {q.examTitle} · {q.branch}
                       {q.lesson ? ' · ' + q.lesson : ''}
                     </div>
-                    <p className="text-[13px] font-bold leading-6">{q.text}</p>
+                    <p className="content-text text-[14px] font-bold leading-7">{q.text}</p>
                     <div className="mt-1 flex flex-wrap gap-1.5">
                       {q.options.map((o) => (
                         <span

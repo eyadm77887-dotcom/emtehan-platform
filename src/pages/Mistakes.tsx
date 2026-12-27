@@ -76,7 +76,7 @@ export default function Mistakes() {
                       {q.number}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="line-clamp-2 text-[12px] font-bold leading-6">{q.text}</p>
+                      <p className="content-text line-clamp-2 text-[13px] font-bold leading-7">{q.text}</p>
                       <p className="text-[10px] text-muted">
                         {q.branch}
                         {q.lesson ? ' · ' + q.lesson : ''} · الصحيحة: {q.answerKey}

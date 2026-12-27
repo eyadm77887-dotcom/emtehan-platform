@@ -173,7 +173,7 @@ export default function QuestionBank() {
                   {st === 'wrong' ? <span className="text-bad">· جاوبتها غلط</span> : null}
                   {st === 'written' ? <span className="text-accent">· فيها إجابة</span> : null}
                 </div>
-                <p className="line-clamp-2 text-[13px] font-bold leading-6">{q.text}</p>
+                <p className="content-text line-clamp-2 text-[14px] font-bold leading-7">{q.text}</p>
                 {answer?.choice ? (
                   <p className="mt-0.5 text-[10px] text-muted">إجابتك: {answer.choice}</p>
                 ) : null}

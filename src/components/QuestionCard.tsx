@@ -81,7 +81,7 @@ export function QuestionCard({
         </div>
       </div>
 
-      <p className="mb-4 text-[15px] font-bold leading-8 sm:text-base sm:leading-9">{q.text}</p>
+      <p className="content-text mb-4 text-[16px] font-bold leading-9 sm:text-[17px] sm:leading-10">{q.text}</p>
 
       {q.kind === 'mcq' ? (
         <div className="grid gap-2.5 sm:grid-cols-2">
@@ -126,7 +126,7 @@ export function QuestionCard({
                 >
                   {opt.key}
                 </span>
-                <span className="flex-1">{opt.text}</span>
+                <span className="content-text flex-1 text-[15px] leading-8">{opt.text}</span>
                 {state === 'correct' ? <Check size={16} className="mt-1 shrink-0 text-good" /> : null}
                 {state === 'wrong' ? <X size={16} className="mt-1 shrink-0 text-bad" /> : null}
               </button>
@@ -173,7 +173,7 @@ export function QuestionCard({
             ) : null}
           </div>
           {q.explanation ? (
-            <p className="mt-2 text-[13px] leading-7 text-ink/85">{q.explanation}</p>
+            <p className="content-text mt-2 text-[13px] leading-7 text-ink/85">{q.explanation}</p>
           ) : null}
           {onRetry ? (
             <button onClick={onRetry} className="btn-ghost mt-3 !py-1.5 !text-[12px]">
@@ -189,7 +189,7 @@ export function QuestionCard({
             <Sparkles size={14} /> الإجابة النموذجية
           </div>
           {q.hasModelAnswer ? (
-            <p className="text-[13px] leading-7 text-ink/90">{q.answerKey}</p>
+            <p className="content-text text-[14px] leading-8 text-ink/90">{q.answerKey}</p>
           ) : (
             <p className="text-[13px] leading-7 text-muted">
               الكتاب مبيذكرش إجابة نموذجية للسؤال ده — مقالي بيتقيّم يدويًا.

@@ -124,7 +124,7 @@ export function SessionView({
             </div>
           </div>
           {elapsedSec !== undefined ? (
-            <span className="num flex items-center gap-1.5 rounded-xl border border-accent/30 bg-accent/10 px-2.5 py-2 text-[12px] font-extrabold text-accent">
+            <span className="num flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-accent/30 bg-accent/10 px-2.5 py-2 text-[12px] font-extrabold text-accent">
               <Clock size={13} />
               {formatDuration(elapsedSec)}
             </span>
@@ -133,7 +133,7 @@ export function SessionView({
             <Save size={12} className={justSaved ? 'text-good' : ''} />
             {justSaved ? 'محفوظ' : 'بيتحفظ…'}
           </span>
-          <button onClick={() => setNavOpen(true)} className="btn-ghost !px-2.5 !py-2 !text-[11px]">
+          <button data-open-nav onClick={() => setNavOpen(true)} className="btn-ghost !px-2.5 !py-2 !text-[11px]">
             <LayoutGrid size={14} />
             <span className="hidden sm:inline">لوحة الأسئلة</span>
           </button>
@@ -185,6 +185,7 @@ export function SessionView({
         <div className={cn(passage ? '' : '', 'pb-24 lg:pb-4')}>
           {passage ? (
             <button
+              data-open-passage
               onClick={() => setPassageOpen(true)}
               className="btn-ghost mb-3 w-full !justify-between lg:hidden"
             >

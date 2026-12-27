@@ -47,7 +47,7 @@ export default function Saved() {
                   {q.examTitle} · {q.branch}
                   {q.lesson ? ' · ' + q.lesson : ''}
                 </div>
-                <p className="line-clamp-2 text-[13px] font-bold leading-6">{q.text}</p>
+                <p className="content-text line-clamp-2 text-[14px] font-bold leading-7">{q.text}</p>
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
                 <button
