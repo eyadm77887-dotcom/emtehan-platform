@@ -6,6 +6,7 @@ import { useAppState } from '../storage/store'
 import { ar, frac } from '../utils/format'
 import { Card, PageHeader } from '../components/ui'
 import { DoodleBook } from '../components/doodles'
+import { Sticker } from '../components/Sticker'
 
 export default function ReviewHub() {
   const state = useAppState()
@@ -20,6 +21,9 @@ export default function ReviewHub() {
         title="وضع المراجعة"
         subtitle="تصحيح فوري بعد كل إجابة، شرح لو موجود، وإعادة السؤال — من غير ما تشوف الإجابة قبل ما تحاول"
       />
+      <div className="mb-4 flex justify-start">
+        <Sticker name="refresh" className="h-16 w-auto sm:h-20" />
+      </div>
 
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
         <Card>

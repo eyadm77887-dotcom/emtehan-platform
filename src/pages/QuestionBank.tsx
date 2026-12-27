@@ -7,6 +7,7 @@ import { toggleFavorite, useAppState } from '../storage/store'
 import { ar } from '../utils/format'
 import { Card, PageHeader, cn } from '../components/ui'
 import { DoodleStack } from '../components/doodles'
+import { Sticker } from '../components/Sticker'
 
 export default function QuestionBank() {
   const state = useAppState()
@@ -53,6 +54,9 @@ export default function QuestionBank() {
           </Link>
         }
       />
+      <div className="mb-4 flex justify-start">
+        <Sticker name="indexBox" className="h-16 w-auto sm:h-20" />
+      </div>
 
       <Card className="mb-4 !p-4">
         <div className="mb-3 flex items-center gap-2">

@@ -13,6 +13,7 @@ import { ar, frac, pct } from '../utils/format'
 import { Bar, Card, PageHeader, cn } from '../components/ui'
 import type { Question } from '../types'
 import { DoodleCalendar } from '../components/doodles'
+import { Sticker } from '../components/Sticker'
 
 export default function Plan() {
   const state = useAppState()
@@ -65,6 +66,9 @@ export default function Plan() {
         title="خطة المراجعة"
         subtitle="خطة مبنية على اللي فاضل عندك فعلاً واللي إنت أضعف فيه — مش أرقام عشوائية"
       />
+      <div className="mb-4 flex justify-start">
+        <Sticker name="calendar" className="h-16 w-auto sm:h-20" />
+      </div>
 
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3">

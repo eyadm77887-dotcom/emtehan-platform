@@ -6,6 +6,7 @@ import { ar } from '../utils/format'
 import { ExamCard } from '../components/ExamCard'
 import { Notice, PageHeader } from '../components/ui'
 import { DoodleCalendar } from '../components/doodles'
+import { Sticker } from '../components/Sticker'
 
 export default function Exams() {
   const state = useAppState()
@@ -17,6 +18,9 @@ export default function Exams() {
         title="الامتحانات"
         subtitle={ar(exams.length) + ' امتحانات من كتاب الامتحان ' + META.year + ' — ' + ar(TOTAL_QUESTIONS) + ' سؤال بمفاتيحها'}
       />
+      <div className="mb-4 flex justify-start">
+        <Sticker name="book" className="h-16 w-auto sm:h-20" />
+      </div>
       <div className="grid gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
         {exams.map((exam) => {
           const s = examProgressStats(exam, state)
