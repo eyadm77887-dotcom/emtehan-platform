@@ -160,7 +160,7 @@ export default function Home() {
       </section>
 
       {/* صف إحصائيات مضغوط: أربع بلاطات صغيرة */}
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+      <div className="stagger grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         <MiniStat
           label="نسبة الإنجاز"
           value={noneStarted ? 'لسه' : pct(ov.completionPct)}

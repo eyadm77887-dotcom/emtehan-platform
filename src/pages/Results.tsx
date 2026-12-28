@@ -148,7 +148,7 @@ export default function Results() {
       />
 
       <Card className="relative overflow-hidden">
-        <span className="stamp absolute left-5 top-4 hidden rotate-[-8deg] sm:block rounded-[3px] border-2 border-accent2/70 px-3.5 py-1 text-[13px] font-bold leading-6 text-accent2/90">
+        <span className="anim-stamp stamp absolute left-5 top-4 hidden rotate-[-8deg] rounded-[3px] border-2 border-accent2/70 px-3.5 py-1 text-[13px] font-bold leading-6 text-accent2/90 sm:block">
           ورقة مصحّحة
         </span>
         <div className="relative flex flex-wrap items-center gap-6">

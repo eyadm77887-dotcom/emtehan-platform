@@ -4,6 +4,7 @@ import { explanationFor, noteFor } from '../data/explanations'
 import { toggleFavorite, useAppState } from '../storage/store'
 import { ar } from '../utils/format'
 import { cn } from './ui'
+import { Mascot } from './Mascot'
 
 /**
  * لوحة شرح السؤال: إجابتك، الإجابة الرسمية، وليه هي صح — من غير أي شرح متألّف.
@@ -33,7 +34,13 @@ export function ExplanationPanel({
         <span className="text-[11.5px] font-extrabold">شرح الإجابة</span>
         {entry?.source ? (
           <span className="stamp mr-auto text-[9px] text-muted">{entry.source}</span>
-        ) : null}
+        ) : (
+          <span className="mr-auto" />
+        )}
+        <Mascot
+          name={picked === q.answerKey ? 'mascot-boy-check' : 'mascot-boy-think'}
+          className="h-8 w-auto opacity-90"
+        />
       </div>
 
       <div className="grid gap-1.5 p-3 sm:grid-cols-2">

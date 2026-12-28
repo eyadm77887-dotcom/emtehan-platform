@@ -5,6 +5,7 @@ import { toggleFavorite, useAppState } from '../storage/store'
 import { ar } from '../utils/format'
 import { Card, EmptyState, PageHeader } from '../components/ui'
 import { DoodlePlane } from '../components/doodles'
+import { Mascot } from '../components/Mascot'
 
 export default function Saved() {
   const state = useAppState()
@@ -28,7 +29,7 @@ export default function Saved() {
 
       {list.length === 0 ? (
         <EmptyState
-          art={<DoodlePlane />}
+          art={<Mascot name="mascot-girl-think" className="h-24 w-auto" />}
           icon={<Bookmark size={22} />}
           title="مفيش أسئلة محفوظة"
           body="اضغط علامة الحفظ في أي سؤال في وضع المراجعة أو بنك الأسئلة وهتلاقيه هنا."

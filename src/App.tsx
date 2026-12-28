@@ -1,4 +1,5 @@
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
+import { motion, useReducedMotion } from 'framer-motion'
 import { AppShell } from './components/AppShell'
 import Home from './pages/Home'
 import Exams from './pages/Exams'
@@ -21,8 +22,16 @@ import Profile from './pages/Profile'
 import NotFound from './pages/NotFound'
 
 export default function App() {
+  const location = useLocation()
+  const reduce = useReducedMotion()
   return (
     <AppShell>
+      <motion.div
+        key={location.pathname}
+        initial={reduce ? false : { opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2, ease: [0.2, 0.7, 0.3, 1] }}
+      >
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/exams" element={<Exams />} />
@@ -44,6 +53,7 @@ export default function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </motion.div>
     </AppShell>
   )
 }

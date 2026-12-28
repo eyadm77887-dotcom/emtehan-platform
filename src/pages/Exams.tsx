@@ -106,7 +106,7 @@ export default function Exams() {
           }
         />
       ) : (
-        <div className="grid gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="stagger grid gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
           {visible.map(({ exam, stats, status, last, best, attempts }) => (
             <ExamCard
               key={exam.id}

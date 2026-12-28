@@ -127,7 +127,9 @@ export default function Drill() {
     return (
       <div className="mx-auto max-w-xl py-6">
         <Card className="text-center">
-          <Mascot name="mascot-girl-celebrate" className="mx-auto mb-2 h-24 w-auto" />
+          <div className="celebrate mx-auto mb-2 w-fit">
+            <Mascot name="mascot-girl-celebrate" className="anim-fade h-24 w-auto" />
+          </div>
           <h1 className="text-lg font-extrabold">خلصت الجلسة</h1>
           <p className="mt-1 text-sm text-muted">
             راجعت {ar(questions.length)} سؤال — {ar(answeredCount)} منهم بإجابة.
