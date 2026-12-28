@@ -21,8 +21,10 @@ export function frac(a: number | string, b: number | string, sep = ' / '): strin
   return isolate(ar(a) + LRM + sep + LRM + ar(b))
 }
 
+// النسب المئوية بأرقام لاتينية: في خط Changa بيصعب التمييز بين ٥ و٠ على شاشة الموبايل،
+// فـ«٥٥٪» كانت بتتقرا «٠٠٪». الأرقام اللاتينية بتشيل اللبس تمامًا.
 export function pct(value: number): string {
-  return isolate(ar(Math.round(value)) + '٪')
+  return isolate(Math.round(value) + '٪')
 }
 
 export function arPct(value: number): string {
