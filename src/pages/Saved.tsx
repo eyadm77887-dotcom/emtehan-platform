@@ -6,6 +6,7 @@ import { ar } from '../utils/format'
 import { Card, EmptyState, PageHeader } from '../components/ui'
 import { DoodlePlane } from '../components/doodles'
 import { Mascot } from '../components/Mascot'
+import { RichText } from '../components/RichText'
 
 export default function Saved() {
   const state = useAppState()
@@ -51,7 +52,7 @@ export default function Saved() {
                   {q.examTitle} · {q.branch}
                   {q.lesson ? ' · ' + q.lesson : ''}
                 </div>
-                <p className="content-text line-clamp-2 text-[14px] font-bold leading-7">{q.text}</p>
+                <p className="content-text line-clamp-2 text-[14px] font-bold leading-7"><RichText text={q.text} /></p>
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
                 <button

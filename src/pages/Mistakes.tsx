@@ -7,6 +7,7 @@ import { Card, EmptyState, PageHeader } from '../components/ui'
 import type { Question } from '../types'
 import { DoodleBook, DoodleHandPencil } from '../components/doodles'
 import { TipStrip } from '../components/Mascot'
+import { RichText } from '../components/RichText'
 
 export default function Mistakes() {
   const state = useAppState()
@@ -84,7 +85,7 @@ export default function Mistakes() {
                       {q.number}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="content-text line-clamp-2 text-[13px] font-bold leading-7">{q.text}</p>
+                      <p className="content-text line-clamp-2 text-[13px] font-bold leading-7"><RichText text={q.text} /></p>
                       <p className="text-[10px] text-muted">
                         {q.branch}
                         {q.lesson ? ' · ' + q.lesson : ''} · الصحيحة: {q.answerKey}

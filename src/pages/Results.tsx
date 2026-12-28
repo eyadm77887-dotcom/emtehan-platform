@@ -25,6 +25,7 @@ import { DoodleCheck } from '../components/doodles'
 import { MascotResult } from '../components/Mascot'
 import { ExplanationPanel } from '../components/Explanation'
 import { Sticker } from '../components/Sticker'
+import { RichText } from '../components/RichText'
 
 type Filter = 'all' | 'wrong' | 'correct' | 'blank' | 'written'
 
@@ -402,7 +403,7 @@ export default function Results() {
                   </span>
                 </div>
 
-                <p className="content-text text-[14px] font-bold leading-8">{q.text}</p>
+                <p className="content-text text-[14px] font-bold leading-8"><RichText text={q.text} /></p>
 
                 {q.kind === 'mcq' ? (
                   <ExplanationPanel

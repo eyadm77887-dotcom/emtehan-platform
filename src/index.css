@@ -285,6 +285,22 @@ html.dark body::before { mix-blend-mode: screen; opacity: 0.035; }
     white-space: pre-wrap;
     word-break: break-word;
   }
+
+  /* خط تحت الكلمة / فوقها كما في كتاب المراجعة */
+  .q-underline {
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.085em;
+    text-underline-offset: 0.3em;
+    text-decoration-color: currentColor;
+    text-decoration-skip-ink: none;
+  }
+  .q-overline {
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.085em;
+    text-underline-offset: -1.12em;
+    text-decoration-color: currentColor;
+    text-decoration-skip-ink: none;
+  }
   .num { font-family: 'Changa', 'Noto Sans Arabic', sans-serif; font-feature-settings: 'tnum' 1; }
   .book-title { font-family: 'AbdElRady', 'Qahwa', serif; letter-spacing: 0; }
   .stamp {

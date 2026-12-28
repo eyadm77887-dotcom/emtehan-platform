@@ -8,6 +8,7 @@ import { ar } from '../utils/format'
 import { Card, PageHeader, cn } from '../components/ui'
 import { DoodleStack } from '../components/doodles'
 import { Sticker } from '../components/Sticker'
+import { RichText } from '../components/RichText'
 
 export default function QuestionBank() {
   const state = useAppState()
@@ -179,7 +180,7 @@ export default function QuestionBank() {
                   {st === 'wrong' ? <span className="text-bad">· جاوبتها غلط</span> : null}
                   {st === 'written' ? <span className="text-accent">· فيها إجابة</span> : null}
                 </div>
-                <p className="content-text line-clamp-2 text-[14px] font-bold leading-7">{q.text}</p>
+                <p className="content-text line-clamp-2 text-[14px] font-bold leading-7"><RichText text={q.text} /></p>
                 {answer?.choice ? (
                   <p className="mt-0.5 text-[10px] text-muted">إجابتك: {answer.choice}</p>
                 ) : null}

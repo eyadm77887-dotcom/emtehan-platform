@@ -4,6 +4,7 @@ import { evaluate } from '../scoring/score'
 import { cn } from './ui'
 import { setQScale, useAppState } from '../storage/store'
 import { ar } from '../utils/format'
+import { RichText } from './RichText'
 
 interface Props {
   question: Question
@@ -113,11 +114,11 @@ export function QuestionCard({
         className="content-text mb-4 font-bold leading-9 sm:leading-10"
         style={{ fontSize: 'calc(' + k + ' * 1.02rem)' }}
       >
-        {q.text}
+        <RichText text={q.text} />
       </p>
 
       {q.kind === 'mcq' ? (
-        <div className="grid gap-2.5 sm:grid-cols-2">
+        <div className="grid gap-2.5">
           {q.options.map((opt) => {
             const isSelected = answer?.choice === opt.key
             const isCorrect = opt.key === q.answerKey
